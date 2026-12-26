@@ -47,7 +47,9 @@ This project is designed for internal-style daily work and processes sensitive d
 
 ## Run Locally
 
-Use a local server. Do not open `index.html` directly with `file://`, because Markdown/content fetches and some browser APIs require HTTP.
+Double-click `index.html` with the project folders intact. Local pages load on demand from `local/`. After editing Markdown or tool HTML, maintainers regenerate these files with `node scripts/local-pages.js`.
+
+Browser storage is separate from localhost. For features requiring HTTP, including PDF module loading in Layout Slicer, run the optional server.
 
 ```powershell
 python server.py

@@ -2,6 +2,16 @@
 
 All notable user-facing changes to BETA are tracked here.
 
+## Core v6.16.49 - 26 December 2026
+
+- Open index.html directly with on-demand local pages and tools.
+
+## Core v6.16.48 - 26 December 2026
+
+- Keep the main address visible while switching tools, with browser Back, Forward and reload support.
+- Share page requests within the current tab and ignore late responses after navigation.
+- DOCX to HTML v1.3.12 defers four scripts until file selection and reads document XML once for table styles and title spacing.
+
 ## Core v6.16.47 - 21 October 2026
 
 - Mirrored all third-party assets (CodeMirror, Font Awesome, html2canvas, JSZip, Mammoth, pdf.js) into a local `vendor/` folder and removed the cdnjs CDN dependencies, so the tools no longer make external asset requests.

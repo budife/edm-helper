@@ -6,6 +6,8 @@ const isProjectPath = (
   )
 );
 const BASE_PATH = PROJECT_PATH;
+const localFile = window.location.protocol === 'file:';
+const shellUrl = localFile ? window.location.href.split('#')[0] : withBasePath('/');
 
 const ROUTES = {
   '/': {
@@ -261,6 +263,7 @@ function renderPrivacyBadge(path) {
 
 function withBasePath(path) {
   const absolutePath = path.startsWith('/') ? path : `/${path}`;
+  if (localFile) return new URL('..' + absolutePath, APP_SCRIPT_URL).href;
   return `${BASE_PATH}${absolutePath}` || '/';
 }
 
@@ -293,6 +296,8 @@ function normalizePath(pathname) {
 }
 
 function getCurrentPath() {
+  const savedPath = window.history.state?.route;
+  if (savedPath && Object.hasOwn(ROUTES, savedPath)) return savedPath;
   let path = window.location.pathname;
   if (path.startsWith(BASE_PATH)) path = path.slice(BASE_PATH.length);
   if (!path || path === '/') return '/';
@@ -539,14 +544,14 @@ function configureMarkdownLinks(container) {
       return;
     }
 
-    const url = new URL(href, window.location.origin);
+    const url = new URL(href, window.location.href);
     if (url.origin !== window.location.origin) {
       link.target = '_blank';
       link.rel = 'noreferrer';
       return;
     }
 
-    const routePath = normalizePath(stripBasePath(url.pathname));
+    const routePath = normalizePath(localFile && href.startsWith('/') ? href : stripBasePath(url.pathname));
     if (!ROUTES[routePath]) return;
 
     link.dataset.route = '';
@@ -752,7 +757,7 @@ function enhanceDocsPage(container) {
   renderDocsTools(container);
   renderLocalBackup(container);
   renderPrivacySettings(container);
-  const currentAnchor = window.location.hash.slice(1);
+  const currentAnchor = window.history.state?.anchor;
   const firstTab = container.querySelector('[data-section="security-navigation"] a[data-anchor]');
   setActiveDocsTab(container, currentAnchor || firstTab?.dataset.anchor);
 }
@@ -851,8 +856,7 @@ function applySidebarBadges() {
   document.querySelectorAll('.sidebar-link[data-route]').forEach((link) => {
     const existing = link.querySelector('.sidebar-new-badge');
     if (existing) existing.remove();
-    const rawHref = link.getAttribute('href') || '';
-    const routePath = rawHref.startsWith('/') ? rawHref : `/${rawHref}`;
+    const routePath = link.dataset.routePath;
     const meta = TOOL_META[routePath];
     if (!meta) return;
     const date = recentUpdateDates.get(meta.label.toLowerCase());
@@ -883,8 +887,9 @@ function styleEmbeddedTool(frame) {
       '/tnc-uploader.html',
       '/wfh-tracker.html',
     ];
-    const allowsPageScroll = scrollableToolPaths.some((path) => frameWindow.location.pathname.endsWith(path));
-    const isCampaignCounter = frameWindow.location.pathname.endsWith('/campaign-counter.html');
+    const toolPath = new URL(frameDocument.baseURI).pathname;
+    const allowsPageScroll = scrollableToolPaths.some((path) => toolPath.endsWith(path));
+    const isCampaignCounter = toolPath.endsWith('/campaign-counter.html');
 
     const style = frameDocument.createElement('style');
     style.textContent = `
@@ -1040,7 +1045,7 @@ async function renderPage(path, route, markdown) {
       <div class="tool-frame-wrap">
         <iframe
           class="tool-frame"
-          src="${escapeHtml(tool)}"
+          ${localFile ? '' : `src="${escapeHtml(tool)}"`}
           title="${escapeHtml(title)} tool"
           loading="eager"
         ></iframe>
@@ -1056,6 +1061,11 @@ async function renderPage(path, route, markdown) {
   page.dataset.routePage = path;
   page.dataset.documentTitle = documentTitle;
   page.innerHTML = `${intro}${markdownContent}${toolFrame}`;
+  if (localFile && tool) {
+    const html = window.localPages[route.content].html;
+    page.querySelector('iframe').srcdoc = html.replace('<head>', () =>
+      `<head><base href="${escapeHtml(tool)}">`);
+  }
   viewport.appendChild(page);
   if (PERSISTENT_TOOL_ROUTES.has(path)) routePageCache.set(path, page);
   activeRoutePath = path;
@@ -1074,9 +1084,10 @@ async function renderPage(path, route, markdown) {
     }
   }
 
-  if (window.location.hash) {
+  const anchor = window.history.state?.anchor;
+  if (anchor) {
     window.requestAnimationFrame(() => {
-      scrollToMarkdownAnchor(window.location.hash.slice(1), { instant: true });
+      scrollToMarkdownAnchor(anchor, { instant: true });
     });
   }
 
@@ -1098,17 +1109,6 @@ function renderNotFound() {
   `);
 }
 
-function renderLocalServerWarning() {
-  document.title = 'Local Server Required | Budd Email Tools & Automation';
-  showTransientView(`
-    <section class="content-error">
-      <p class="content-eyebrow">Local file</p>
-      <h1>Unable to load this tool</h1>
-      <p>Please run BETA through its local server instead of opening the HTML file directly.</p>
-    </section>
-  `);
-}
-
 function renderContentError(error) {
   document.title = 'Content Error | Budd Email Tools & Automation';
   showTransientView(`
@@ -1121,15 +1121,33 @@ function renderContentError(error) {
   console.error(error);
 }
 
+const routeContent = new Map();
+let navigationId = 0;
+
+function readContent(url) {
+  if (localFile) {
+    const name = url.split('/').pop();
+    return loadScript(withBasePath('/local/' + name + '.js'))
+      .then(() => window.localPages[name].markdown);
+  }
+  if (!routeContent.has(url)) {
+    const pending = fetch(url).then(response => {
+      if (!response.ok) throw new Error(`Unable to load ${url}: ${response.status}`);
+      return response.text();
+    }).catch(error => {
+      routeContent.delete(url);
+      throw error;
+    });
+    routeContent.set(url, pending);
+  }
+  return routeContent.get(url);
+}
+
 async function loadRoute(path) {
+  const id = ++navigationId;
   const route = ROUTES[path];
   setActiveLink(path);
   closeSidebar();
-
-  if (window.location.protocol === 'file:') {
-    renderLocalServerWarning();
-    return;
-  }
 
   if (!route) {
     renderNotFound();
@@ -1148,26 +1166,20 @@ async function loadRoute(path) {
   try {
     const contentRoot = route.source === 'docs' ? 'docs' : 'content';
     const contentUrl = `${BASE_PATH}/${contentRoot}/${route.content}`;
-    const response = await fetch(contentUrl, { cache: 'default' });
-    if (!response.ok) {
-      throw new Error(`Unable to load ${contentUrl}: ${response.status}`);
-    }
-    await renderPage(path, route, await response.text());
+    const markdown = await readContent(contentUrl);
+    if (id !== navigationId) return;
+    await renderPage(path, route, markdown);
     viewport.scrollTop = 0;
     viewport.focus({ preventScroll: true });
   } catch (error) {
-    renderContentError(error);
+    if (id === navigationId) renderContentError(error);
   }
 }
 
-function navigate(path, options = {}) {
+function navigate(path) {
   const normalized = normalizePath(path);
-  const browserPath = withBasePath(normalized);
-  if (!options.replace && browserPath !== window.location.pathname) {
-    window.history.pushState({}, '', browserPath);
-  } else if (options.replace || browserPath !== window.location.pathname) {
-    window.history.replaceState({}, '', browserPath);
-  }
+  const method = normalized === getCurrentPath() ? 'replaceState' : 'pushState';
+  window.history[method]({ route: normalized }, '', shellUrl);
   loadRoute(normalized);
 }
 
@@ -1179,7 +1191,7 @@ document.addEventListener('click', (event) => {
     if (scrollToMarkdownAnchor(anchor)) {
       const markdownContainer = anchorLink.closest('.markdown-content');
       setActiveDocsTab(markdownContainer, anchor);
-      window.history.replaceState({}, '', `${window.location.pathname}#${anchor}`);
+      window.history.replaceState({ ...window.history.state, anchor }, '', shellUrl);
     }
     return;
   }
@@ -1189,12 +1201,13 @@ document.addEventListener('click', (event) => {
     return;
   }
 
-  const url = new URL(link.href, window.location.origin);
+  const url = new URL(link.href, window.location.href);
   if (url.origin !== window.location.origin) return;
 
+  event.preventDefault();
   const targetPath = normalizePath(stripBasePath(url.pathname));
   if (targetPath !== activeRoutePath) {
-    const frame = viewport.querySelector('.tool-frame');
+    const frame = viewport.querySelector('[data-route-page]:not([hidden]) .tool-frame');
     const slicerState = frame?.contentWindow?.getSlicerState?.();
     if (slicerState && (slicerState.hasImage || slicerState.hasSlices || slicerState.hasGenerated) && !window.confirm('This tool has unsaved data. Leave anyway?')) {
       return;
@@ -1205,7 +1218,6 @@ document.addEventListener('click', (event) => {
     }
   }
 
-  event.preventDefault();
   navigate(targetPath);
 });
 
@@ -1232,8 +1244,7 @@ if (cachedHomeBadge) {
   parseRecentUpdateDates(cachedHomeBadge);
   applySidebarBadges();
 } else {
-  fetch(homeContentUrl, { cache: 'default' })
-    .then((res) => res.ok ? res.text() : '')
+  readContent(homeContentUrl)
     .then((md) => {
       if (md) setCachedHomeBadge(md);
       parseRecentUpdateDates(md);
@@ -1245,8 +1256,8 @@ if (cachedHomeBadge) {
 viewport.replaceChildren();
 
 const initialPath = getCurrentPath();
-const initialBrowserPath = withBasePath(initialPath);
-if (initialBrowserPath !== window.location.pathname) {
-  window.history.replaceState({}, '', initialBrowserPath);
+if (Object.hasOwn(ROUTES, initialPath)) {
+  const anchor = window.location.hash.slice(1) || window.history.state?.anchor;
+  window.history.replaceState({ route: initialPath, anchor }, '', shellUrl);
 }
 loadRoute(initialPath);

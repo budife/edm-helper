@@ -21,6 +21,11 @@ Use the sidebar to open a tool, or start with one of the quick access links belo
 
 ## Recent Updates
 
+### 26 December 2026
+- **Core v6.16.49** - Open index.html directly without a server. Each tool loads on demand.
+- **Core v6.16.48** - Switch tools without changing the address bar. Return visits reuse page content.
+- **DOCX to HTML v1.3.12** - Loads the converter and editor only when you select a DOCX file.
+
 ### 21 October 2026
 - **Core v6.16.47** - Mirrored third-party assets locally (no more cdnjs CDN), removed debug console logging, and added Node test CI with a `package.json` test script.
 - **DOCX to HTML v1.3.11** - Loads Mammoth, JSZip, and CodeMirror from local assets instead of a CDN.

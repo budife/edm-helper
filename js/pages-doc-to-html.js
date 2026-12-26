@@ -391,15 +391,19 @@
     return zip.generateAsync({ type: 'arraybuffer' });
   }
 
-  async function extractTableHeaderStyles(arrayBuffer) {
-    const zip = await JSZip.loadAsync(arrayBuffer.slice(0));
+  async function readDocumentXml(arrayBuffer) {
+    const zip = await JSZip.loadAsync(arrayBuffer);
     const documentFile = zip.file('word/document.xml');
-    if (!documentFile) return [];
+    if (!documentFile) return null;
 
     const parser = new DOMParser();
-    const wordNamespace = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
     const documentXml = parser.parseFromString(await documentFile.async('text'), 'application/xml');
-    if (documentXml.querySelector('parsererror')) return [];
+    return documentXml.querySelector('parsererror') ? null : documentXml;
+  }
+
+  function extractTableHeaderStyles(documentXml) {
+    if (!documentXml) return [];
+    const wordNamespace = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 
     const wordValue = (element, name) => element?.getAttributeNS(wordNamespace, name)
       ?? element?.getAttribute(`w:${name}`)
@@ -430,15 +434,9 @@
     });
   }
 
-  async function extractLeadingTitleBreakCount(arrayBuffer) {
-    const zip = await JSZip.loadAsync(arrayBuffer.slice(0));
-    const documentFile = zip.file('word/document.xml');
-    if (!documentFile) return 0;
-
-    const parser = new DOMParser();
+  function extractLeadingTitleBreakCount(documentXml) {
+    if (!documentXml) return 0;
     const wordNamespace = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
-    const documentXml = parser.parseFromString(await documentFile.async('text'), 'application/xml');
-    if (documentXml.querySelector('parsererror')) return 0;
 
     const wordValue = (element, name) => element?.getAttributeNS(wordNamespace, name)
       ?? element?.getAttribute(`w:${name}`)
@@ -749,6 +747,24 @@
     return true;
   }
 
+  const libraries = new Map();
+  function loadLibrary(path) {
+    if (!libraries.has(path)) {
+      libraries.set(path, new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '../vendor/' + path;
+        script.onload = () => resolve();
+        script.onerror = () => {
+          libraries.delete(path);
+          script.remove();
+          reject(new Error('Failed to load ' + path));
+        };
+        document.head.append(script);
+      }));
+    }
+    return libraries.get(path);
+  }
+
   async function convertFile(file) {
     const ext = file?.name?.toLowerCase().split('.').pop();
     if (!file || ext !== 'docx') {
@@ -762,6 +778,19 @@
 
     setBusy(true);
     try {
+      try {
+        await Promise.all([
+          loadLibrary('mammoth/1.8.0/mammoth.browser.min.js'),
+          loadLibrary('jszip/3.10.1/jszip.min.js'),
+          loadLibrary('codemirror/5.65.16/codemirror.min.js')
+            .then(() => loadLibrary('codemirror/5.65.16/mode/xml/xml.min.js'))
+        ]);
+      } catch (error) {
+        console.error(error);
+        alert('Unable to load the converter. Please try selecting the file again.');
+        return;
+      }
+      initCodeEditor();
       await convertDocx(file);
       els.dropzone.classList.add('d2h-hidden');
       els.filebar.classList.remove('d2h-hidden');
@@ -777,8 +806,9 @@
 
   async function convertDocx(file) {
     const arrayBuffer = await file.arrayBuffer();
-    const tableHeaderStyles = await extractTableHeaderStyles(arrayBuffer);
-    const leadingTitleBreakCount = await extractLeadingTitleBreakCount(arrayBuffer);
+    const documentXml = await readDocumentXml(arrayBuffer);
+    const tableHeaderStyles = extractTableHeaderStyles(documentXml);
+    const leadingTitleBreakCount = extractLeadingTitleBreakCount(documentXml);
     const conversion = await mammoth.convertToHtml({ arrayBuffer }, {
       includeDefaultStyleMap: true,
       styleMap,
@@ -1039,6 +1069,4 @@
   els.outputFileName.addEventListener('blur', (event) => {
     currentFileName = extractFileName(sanitizeFileName(event.currentTarget.value)) || 'document';
   });
-  initCodeEditor();
-
 })();

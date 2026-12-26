@@ -23,6 +23,10 @@ function getRoutes() {
     .filter((route) => route.content);
 }
 
+test('local pages match Markdown and tool templates', () => {
+  require('../scripts/local-pages')(true);
+});
+
 test('all SPA routes have matching markdown content', () => {
   for (const route of getRoutes()) {
     const base = route.source === 'docs' ? 'docs' : 'content';

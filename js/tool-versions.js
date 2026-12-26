@@ -6,7 +6,7 @@
 const TOOL_VERSIONS = {
   core: {
     label: 'Core',
-    version: '6.16.47',
+    version: '6.16.49',
     status: 'stable'
   },
   home: {
@@ -42,7 +42,7 @@ const TOOL_VERSIONS = {
 
   'doc-to-html': {
     label: 'DOCX to HTML',
-    version: '1.3.11',
+    version: '1.3.12',
     status: 'stable'
   },
   'layout-checker': {
