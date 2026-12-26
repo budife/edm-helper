@@ -2,6 +2,12 @@
 
 All notable user-facing changes to BETA are tracked here.
 
+## Home v1.2.1 - 26 December 2026
+
+- Matched sidebar icons and active tools to the category colors on the overview.
+- Added contact shortcuts and a Meet the Maker dialog in the sidebar footer.
+- Improved touch targets and keyboard navigation in the mobile sidebar.
+
 ## Home v1.2.0 - 26 December 2026
 
 - Aligned small tool labels and hints to a 12px minimum and adapted calendar and database layouts for narrow screens.

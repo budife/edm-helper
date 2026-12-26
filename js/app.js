@@ -1266,9 +1266,39 @@ menuToggle.addEventListener('click', () => {
   sidebar.classList.toggle('open', open);
   backdrop.hidden = !open;
   menuToggle.setAttribute('aria-expanded', String(open));
+  if (open) sidebar.querySelector('.sidebar-brand').focus();
 });
 
-backdrop.addEventListener('click', closeSidebar);
+function dismissSidebar() {
+  closeSidebar();
+  menuToggle.focus();
+}
+
+backdrop.addEventListener('click', dismissSidebar);
+sidebar.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('open')) dismissSidebar();
+});
+window.matchMedia('(max-width: 820px)').addEventListener('change', closeSidebar);
+
+const makerDialog = document.getElementById('maker-dialog');
+document.getElementById('maker-trigger').addEventListener('click', () => {
+  const contacts = makerDialog.querySelector('.maker-contacts');
+  if (!contacts.childElementCount) {
+    sidebar.querySelectorAll('.sidebar-socials a').forEach(source => {
+      const link = source.cloneNode(true);
+      link.removeAttribute('data-tooltip');
+      link.append(source.getAttribute('aria-label'));
+      contacts.append(link);
+    });
+  }
+  makerDialog.showModal();
+});
+makerDialog.addEventListener('click', event => {
+  if (event.target !== makerDialog) return;
+  const rect = makerDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) makerDialog.close();
+});
 
 document.getElementById('footer-year').textContent = '2025';
 

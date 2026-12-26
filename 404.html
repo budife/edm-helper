@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="css/tokens.css?v=6.17.0">
   <link rel="stylesheet" href="css/theme.css?v=6.16.28">
-  <link rel="stylesheet" href="css/app.css?v=6.17.3">
+  <link rel="stylesheet" href="css/app.css?v=6.17.8">
   <link rel="stylesheet" href="css/controls.css?v=6.17.5">
   <link rel="stylesheet" href="vendor/font-awesome/6.5.2/css/all.min.css">
 
@@ -102,7 +102,13 @@
       </nav>
 
       <footer class="sidebar-footer">
-        <p>&copy; <span id="footer-year">2025</span> BETA by <a href="https://www.linkedin.com/in/budife/" target="_blank" rel="noopener noreferrer" data-tooltip="Meet the Maker" aria-label="Meet the Maker">budife.psd</a></p>
+        <p>&copy; <span id="footer-year">2025</span> BETA by <button type="button" id="maker-trigger" aria-haspopup="dialog" aria-controls="maker-dialog" data-tooltip="Meet the Maker" aria-label="Meet the Maker — budife.psd">budife.psd</button></p>
+        <div class="sidebar-socials">
+          <a href="https://github.com/budife" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/budife.psd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-tooltip="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/budife/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="mailto:budi.indra.ilham@gmail.com" aria-label="Email" data-tooltip="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        </div>
       </footer>
     </aside>
 
@@ -126,8 +132,21 @@
     </section>
   </div>
 
+  <dialog class="maker-dialog" id="maker-dialog" aria-labelledby="maker-title">
+    <form method="dialog">
+      <button type="submit" aria-label="Close" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </form>
+    <div class="maker-heading"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Meet the Maker</div>
+    <h2 id="maker-title">Hi, I’m Budi 👋</h2>
+    <p>You might know me as <strong>budife.psd</strong>. I built BETA to make the repetitive parts of email campaigns a little easier.</p>
+    <p>From slicing layouts to checking links and cleaning up customer lists, these are the tools I wanted in one place.</p>
+    <h3>Let’s connect</h3>
+    <p>Found a bug or have an idea for a tool? I’d love to hear from you.</p>
+    <div class="maker-contacts"></div>
+  </dialog>
+
    <script src="js/version-config.js?v=6.17.0"></script>
-  <script src="js/tool-versions.js?v=6.17.4"></script>
-   <script src="js/app.js?v=6.17.4" defer></script>
+  <script src="js/tool-versions.js?v=6.17.5"></script>
+   <script src="js/app.js?v=6.17.6" defer></script>
 </body>
 </html>

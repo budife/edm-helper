@@ -8,6 +8,7 @@ category: Home
 ## Recent Updates
 
 ### 26 December 2026
+- **Home v1.2.1** - Follow the same category colors in the sidebar and overview. Select budife.psd in the sidebar to meet the maker or send feedback.
 - **Tools** - Clearer labels and hints, a seven-column mobile calendar and a compact empty customer table.
 - **Workspace** - All 11 tools now use the full workspace, with clearer starting actions, numbered database steps and a side-by-side text editor on desktop.
 - **Home v1.2.0** - Find all 11 tools by task in the overview and sidebar, with a short description for each tool.
