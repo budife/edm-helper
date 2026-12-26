@@ -27,26 +27,28 @@ Every completed edit, fix, or feature must leave a visible paper trail:
 
 ## 2. Design Tokens
 
+Use 24px bold for page titles, 18px semibold for sections and 16px semibold for panels. Body copy is 14px regular. Controls use 13px with semibold actions and regular field values. Labels and hints use 12px with semibold labels and regular hints. Use the primary text color for titles, secondary text for body copy and muted text for hints. Preserve the typography of email previews, code and user documents.
+
 Define shared values as CSS custom properties. Page styles should consume
 these tokens instead of repeating raw values.
 
 ```css
 :root {
   /* Brand */
-  --ui-accent: #f18c8e;
-  --ui-accent-hover: #df777a;
-  --ui-accent-dark: #9f3f45;
-  --ui-accent-soft: #fff1f1;
+  --ui-accent: #5549ce;
+  --ui-accent-hover: #4539b5;
+  --ui-accent-dark: #4236aa;
+  --ui-accent-soft: #eeedff;
 
   /* Neutral */
-  --ui-text: #212121;
-  --ui-text-secondary: #52525b;
-  --ui-muted: #71717a;
-  --ui-border: #e4e4e7;
-  --ui-border-strong: #d4d4d8;
+  --ui-text: #19233b;
+  --ui-text-secondary: #46516a;
+  --ui-muted: #616e86;
+  --ui-border: #e1e5ef;
+  --ui-border-strong: #cbd2e1;
   --ui-background: #ffffff;
-  --ui-surface: #f8f9fa;
-  --ui-surface-muted: #f4f4f5;
+  --ui-surface: #f6f8fc;
+  --ui-surface-muted: #eff2f8;
 
   /* Feedback */
   --ui-success: #166534;
@@ -64,7 +66,13 @@ these tokens instead of repeating raw values.
   --ui-weight-regular: 400;
   --ui-weight-medium: 500;
   --ui-weight-semibold: 600;
-  --ui-control-font-size: 12px;
+  --ui-type-page: 24px;
+  --ui-type-section: 18px;
+  --ui-type-panel: 16px;
+  --ui-type-body: 14px;
+  --ui-type-control: 13px;
+  --ui-type-caption: 12px;
+  --ui-control-font-size: var(--ui-type-control);
   --ui-control-line-height: 1.35;
   --ui-control-min-height: 28px;
 
@@ -77,8 +85,8 @@ these tokens instead of repeating raw values.
   --ui-space-8: 32px;
 
   /* Shape and depth */
-  --ui-radius-control: 2px;
-  --ui-radius-panel: 2px;
+  --ui-radius-control: 8px;
+  --ui-radius-panel: 14px;
   --ui-border-default: 1px solid var(--ui-border);
   --ui-shadow-modal: 0 6px 18px rgb(0 0 0 / 14%);
 

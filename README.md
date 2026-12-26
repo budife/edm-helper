@@ -47,7 +47,9 @@ This project is designed for internal-style daily work and processes sensitive d
 
 ## Run Locally
 
-Double-click `index.html` with the project folders intact. Local pages load on demand from `local/`. After editing Markdown or tool HTML, maintainers regenerate these files with `node scripts/local-pages.js`.
+Tools have their own URLs. Open `/layout-checker` on a web server or `local/layout-checker.html` directly. Both support bookmarks and reloads. Switching local files loads a new document, so save unfinished work before changing tools.
+
+Double-click `index.html` with the project folders intact. Local pages load on demand from `local/`. After editing Markdown, `index.html` or tool HTML, maintainers regenerate these files with `node scripts/local-pages.js`.
 
 Browser storage is separate from localhost. For features requiring HTTP, including PDF module loading in Layout Slicer, run the optional server.
 
@@ -96,6 +98,7 @@ content/                 Markdown content rendered in the app shell
 css/                     Shared and per-tool styles
 docs/                    Documentation content
 js/                      App shell, tool scripts, version registry
+local/                   Generated HTML entry points and offline home content
 scripts/                 Maintenance and release helper scripts
 tests/                   Node test suite
 tools/                   Standalone tool HTML files embedded by routes

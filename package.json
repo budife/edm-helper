@@ -1,6 +1,6 @@
 {
   "name": "edm-helper",
-  "version": "6.16.46",
+  "version": "6.17.0",
   "private": true,
   "description": "Budd Email Tools & Automation (BETA) - internal static web toolkit for email campaign work.",
   "type": "commonjs",

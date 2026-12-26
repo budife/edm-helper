@@ -2,6 +2,14 @@
 
 All notable user-facing changes to BETA are tracked here.
 
+## Core v6.17.0 - 26 December 2026
+
+- Restored shareable paths on the server and direct local files such as `local/layout-checker.html`. Older tool bookmarks still open.
+- Standardized text sizes, weights and colors across page titles, panel headings, buttons, labels and hints.
+
+- Refreshed the workspace with an illustrated overview, quick links, clearer navigation and compact tool headers.
+- Updated form fields, focus indicators, panels and actions across all 11 tools.
+
 ## Core v6.16.49 - 26 December 2026
 
 - Open index.html directly with on-demand local pages and tools.

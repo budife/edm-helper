@@ -7,7 +7,8 @@ const isProjectPath = (
 );
 const BASE_PATH = PROJECT_PATH;
 const localFile = window.location.protocol === 'file:';
-const shellUrl = localFile ? window.location.href.split('#')[0] : withBasePath('/');
+const localPage = JSON.parse(document.getElementById('local-page')?.textContent || 'null');
+
 
 const ROUTES = {
   '/': {
@@ -80,6 +81,7 @@ const LEGACY_PATHS = {
   '/database-generator.html': '/database-generator',
 
   '/doc-to-html.html': '/doc-to-html',
+  '/text-correction.html': '/text-correction',
   '/layout-checker.html': '/layout-checker',
   '/layout-slicer.html': '/layout-slicer',
   '/tnc-uploader.html': '/tnc-uploader',
@@ -295,9 +297,30 @@ function normalizePath(pathname) {
   return pathname;
 }
 
+function routeUrl(path, anchor = '') {
+  if (!localFile) return withBasePath(path) + (anchor ? '?section=' + encodeURIComponent(anchor) : '');
+  if (path === '/') return withBasePath('/index.html');
+  const slug = path === '/maintenance' ? 'docs' : path.slice(1);
+  return withBasePath('/local/' + slug + '.html');
+}
+
+function currentAnchorId() {
+  if (localFile && history.state?.anchor) return history.state.anchor;
+  const section = new URLSearchParams(window.location.search).get('section');
+  if (section) return section;
+  const hash = window.location.hash.slice(1);
+  return localFile && hash.startsWith('/') ? hash.split('#')[1] || '' : hash;
+}
+
 function getCurrentPath() {
-  const savedPath = window.history.state?.route;
-  if (savedPath && Object.hasOwn(ROUTES, savedPath)) return savedPath;
+  if (localPage) return '/' + localPage.slug;
+  if (localFile) {
+    // Keep existing bookmarks working and normalize them on first load.
+    if (window.location.hash.startsWith('#/')) return normalizePath(window.location.hash.slice(1).split('#')[0]);
+    const slug = window.location.search.slice(1).split('&')[0];
+    return /^[a-z0-9-]+$/.test(slug) ? normalizePath('/' + slug) : '/';
+  }
+
   let path = window.location.pathname;
   if (path.startsWith(BASE_PATH)) path = path.slice(BASE_PATH.length);
   if (!path || path === '/') return '/';
@@ -309,10 +332,10 @@ function configureRouteLinks() {
     const currentHref = link.getAttribute('href') || '/';
     const routePath = currentHref === './'
       ? '/'
-      : normalizePath(stripBasePath(new URL(currentHref, window.location.href).pathname));
+      : normalizePath(stripBasePath(new URL(currentHref, document.baseURI).pathname));
 
     link.dataset.routePath = routePath;
-    link.setAttribute('href', withBasePath(routePath));
+    link.setAttribute('href', routeUrl(routePath));
   });
 }
 
@@ -541,6 +564,7 @@ function configureMarkdownLinks(container) {
 
     if (href.startsWith('#')) {
       link.dataset.anchor = href.slice(1);
+      link.setAttribute('href', routeUrl(getCurrentPath(), link.dataset.anchor));
       return;
     }
 
@@ -556,7 +580,7 @@ function configureMarkdownLinks(container) {
 
     link.dataset.route = '';
     link.dataset.routePath = routePath;
-    link.setAttribute('href', withBasePath(routePath));
+    link.setAttribute('href', routeUrl(routePath));
   });
 }
 
@@ -757,7 +781,7 @@ function enhanceDocsPage(container) {
   renderDocsTools(container);
   renderLocalBackup(container);
   renderPrivacySettings(container);
-  const currentAnchor = window.history.state?.anchor;
+  const currentAnchor = currentAnchorId();
   const firstTab = container.querySelector('[data-section="security-navigation"] a[data-anchor]');
   setActiveDocsTab(container, currentAnchor || firstTab?.dataset.anchor);
 }
@@ -1017,18 +1041,16 @@ async function renderPage(path, route, markdown) {
   const intro = `
     <header class="content-intro">
       <div class="content-intro-topline">
-        <p class="content-eyebrow">${escapeHtml(category)}</p>
+        <p class="content-eyebrow">${isHome ? 'Campaign workspace' : escapeHtml(category)}</p>
         ${isHome ? `
           <div class="home-meta" aria-label="Application information">
-            <span class="version-badge">v${escapeHtml(getVersion())}</span>
-            <span class="status-badge"><span class="status-dot"></span>All systems operational</span>
             <span class="tool-count-badge">${TOOL_COUNT} tools</span>
           </div>
         ` : ''}
       </div>
       <h1 class="content-title">
         <i class="${escapeHtml(icon)}" aria-hidden="true"></i>
-        <span>${escapeHtml(title)}</span>
+        <span>${isHome ? 'Welcome to BETA' : escapeHtml(title)}</span>
         ${renderToolVersionBadge(path, route)}
         ${renderPrivacyBadge(path)}
       </h1>
@@ -1062,7 +1084,7 @@ async function renderPage(path, route, markdown) {
   page.dataset.documentTitle = documentTitle;
   page.innerHTML = `${intro}${markdownContent}${toolFrame}`;
   if (localFile && tool) {
-    const html = window.localPages[route.content].html;
+    const html = localPage.html;
     page.querySelector('iframe').srcdoc = html.replace('<head>', () =>
       `<head><base href="${escapeHtml(tool)}">`);
   }
@@ -1084,7 +1106,7 @@ async function renderPage(path, route, markdown) {
     }
   }
 
-  const anchor = window.history.state?.anchor;
+  const anchor = currentAnchorId();
   if (anchor) {
     window.requestAnimationFrame(() => {
       scrollToMarkdownAnchor(anchor, { instant: true });
@@ -1104,7 +1126,7 @@ function renderNotFound() {
       <p class="content-eyebrow">404</p>
       <h1>Page not found</h1>
       <p>The requested BETA tool does not exist.</p>
-      <a href="${withBasePath('/')}" data-route data-route-path="/">Back to overview</a>
+      <a href="${escapeHtml(routeUrl('/'))}" data-route data-route-path="/">Back to overview</a>
     </section>
   `);
 }
@@ -1126,9 +1148,10 @@ let navigationId = 0;
 
 function readContent(url) {
   if (localFile) {
-    const name = url.split('/').pop();
-    return loadScript(withBasePath('/local/' + name + '.js'))
-      .then(() => window.localPages[name].markdown);
+    if (url.endsWith('/home.md')) {
+      return loadScript(withBasePath('/local/home.js')).then(() => window.localHome);
+    }
+    return Promise.resolve(localPage.markdown);
   }
   if (!routeContent.has(url)) {
     const pending = fetch(url).then(response => {
@@ -1178,8 +1201,13 @@ async function loadRoute(path) {
 
 function navigate(path) {
   const normalized = normalizePath(path);
+  if (localFile) {
+    if (normalized !== getCurrentPath()) window.location.assign(routeUrl(normalized));
+    else closeSidebar();
+    return;
+  }
   const method = normalized === getCurrentPath() ? 'replaceState' : 'pushState';
-  window.history[method]({ route: normalized }, '', shellUrl);
+  window.history[method](null, '', routeUrl(normalized));
   loadRoute(normalized);
 }
 
@@ -1191,7 +1219,7 @@ document.addEventListener('click', (event) => {
     if (scrollToMarkdownAnchor(anchor)) {
       const markdownContainer = anchorLink.closest('.markdown-content');
       setActiveDocsTab(markdownContainer, anchor);
-      window.history.replaceState({ ...window.history.state, anchor }, '', shellUrl);
+      window.history.replaceState({ anchor }, '', routeUrl(getCurrentPath(), anchor));
     }
     return;
   }
@@ -1205,7 +1233,7 @@ document.addEventListener('click', (event) => {
   if (url.origin !== window.location.origin) return;
 
   event.preventDefault();
-  const targetPath = normalizePath(stripBasePath(url.pathname));
+  const targetPath = link.dataset.routePath || normalizePath(stripBasePath(url.pathname));
   if (targetPath !== activeRoutePath) {
     const frame = viewport.querySelector('[data-route-page]:not([hidden]) .tool-frame');
     const slicerState = frame?.contentWindow?.getSlicerState?.();
@@ -1256,8 +1284,13 @@ if (cachedHomeBadge) {
 viewport.replaceChildren();
 
 const initialPath = getCurrentPath();
-if (Object.hasOwn(ROUTES, initialPath)) {
-  const anchor = window.location.hash.slice(1) || window.history.state?.anchor;
-  window.history.replaceState({ route: initialPath, anchor }, '', shellUrl);
+if (localFile && !localPage && initialPath !== '/' && Object.hasOwn(ROUTES, initialPath)) {
+  window.location.replace(routeUrl(initialPath));
+} else {
+  if (Object.hasOwn(ROUTES, initialPath) && (!localFile || location.search || location.hash)) {
+    const anchor = currentAnchorId();
+    const url = localFile ? location.href.split(/[?#]/)[0] : routeUrl(initialPath, anchor);
+    window.history.replaceState({ anchor }, '', url);
+  }
+  loadRoute(initialPath);
 }
-loadRoute(initialPath);

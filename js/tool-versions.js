@@ -6,12 +6,12 @@
 const TOOL_VERSIONS = {
   core: {
     label: 'Core',
-    version: '6.16.49',
+    version: '6.17.0',
     status: 'stable'
   },
   home: {
     label: 'Home',
-    version: '1.0.1',
+    version: '1.1.0',
     status: 'stable'
   },
   bookmarklet: {

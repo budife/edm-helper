@@ -1,15 +1,9 @@
 ---
 title: BETA
-description: Budd Email Tools & Automation for campaign work and everyday productivity.
+description: Prepare data, check layouts and manage email campaigns.
 icon: fa-solid fa-layer-group
 category: Home
 ---
-
-## Welcome to BETA
-
-**Budd Email Tools & Automation** is a focused workspace for campaign operations, database preparation, layout checks, and everyday marketing utilities.
-
-Use the sidebar to open a tool, or start with one of the quick access links below.
 
 ## Quick Access
 
@@ -22,6 +16,7 @@ Use the sidebar to open a tool, or start with one of the quick access links belo
 ## Recent Updates
 
 ### 26 December 2026
+- **Core v6.17.0** - Open individual HTML files from the local folder, explore the new overview and use consistent headings, labels and controls across all 11 tools.
 - **Core v6.16.49** - Open index.html directly without a server. Each tool loads on demand.
 - **Core v6.16.48** - Switch tools without changing the address bar. Return visits reuse page content.
 - **DOCX to HTML v1.3.12** - Loads the converter and editor only when you select a DOCX file.
@@ -213,6 +208,6 @@ Use the sidebar to open a tool, or start with one of the quick access links belo
 
 ## System Info
 
- - **Available tools:** `11`
-- **Deployment:** Private GitHub Pages and local server
+- **Available tools:** `11`
+- **Deployment:** Local files or web server
 - **Status:** All tools available

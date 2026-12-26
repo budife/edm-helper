@@ -23,6 +23,16 @@ function getRoutes() {
     .filter((route) => route.content);
 }
 
+test('every tool and the docs have a local HTML entry point', () => {
+  for (const route of getRoutes()) {
+    if (route.path === '/' || route.path === '/maintenance') continue;
+    const html = read('local' + route.path + '.html');
+    const data = JSON.parse(html.match(/<script id="local-page" type="application\/json">(.*?)<\/script>/)[1]);
+    assert.equal('/' + data.slug, route.path);
+    assert.equal(Boolean(data.html), route.source !== 'docs');
+  }
+});
+
 test('local pages match Markdown and tool templates', () => {
   require('../scripts/local-pages')(true);
 });
@@ -31,6 +41,13 @@ test('all SPA routes have matching markdown content', () => {
   for (const route of getRoutes()) {
     const base = route.source === 'docs' ? 'docs' : 'content';
     assert.ok(fs.existsSync(path.join(root, base, route.content)), `${route.path} content exists`);
+  }
+});
+
+test('local server supports direct navigation to every app route', () => {
+  const routes = read('server.py').split('app_routes = {')[1].split('}')[0];
+  for (const route of getRoutes()) {
+    assert.ok(routes.includes(JSON.stringify(route.path)), route.path);
   }
 });
 

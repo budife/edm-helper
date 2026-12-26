@@ -40,3 +40,222 @@ body :is(
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* Shared workspace surfaces and actions. Preserve editor and preview typography. */
+body {
+  font-family: var(--ui-font);
+  color: var(--ui-text);
+  accent-color: var(--ui-accent);
+}
+body :is(button, .btn, .bookmarklet-btn, .menu-toggle) {
+  font-family: var(--ui-font);
+  border-radius: var(--ui-radius-control);
+  transition: background-color var(--ui-duration-fast), border-color var(--ui-duration-fast);
+}
+body :is(input:not([type=radio],[type=checkbox],[type=range],[type=color]), select, textarea) {
+  border-radius: var(--ui-radius-control) !important;
+}
+body :is(button, a, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+body :is(input, textarea, select):not([data-ui-control-size="custom"]):focus-visible {
+  border-color: var(--ui-accent) !important;
+  box-shadow: 0 0 0 3px var(--ui-accent-soft) !important;
+}
+body :is(.counter-card, .generator-card, .bookmarklet-card, .text-correction-input-card,
+  .panel, .lc-panel, .d2h-panel, .tnc-mode-card, .slicer-workflow-card,
+  .slicer-workflow-panel, .calendar-container, .modal-content, .welcome-dialog) {
+  border-radius: var(--ui-radius-panel) !important;
+  border-color: var(--ui-border);
+}
+body :is(.panel-header, .tnc-panel-header, .d2h-panel-head, .lc-panel-heading) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-radius: 12px 12px 0 0;
+}
+body :is(.file-list, .package-status, .empty-state, .slicer-location-panel, .legend) {
+  border-radius: var(--ui-radius-control);
+}
+body :is(.btn, .lc-btn, .tnc-button, .counter-folder-btn, .counter-generate,
+  .d2h-mini-button, .d2h-primary, .text-correction-case-btn, .bookmarklet-btn) {
+  border-radius: var(--ui-radius-control) !important;
+  font-weight: 600;
+}
+body :is(.btn-primary, .btn.primary, #openFolderBtn, .lc-btn-primary, .tnc-button-primary,
+  .d2h-primary, .counter-generate, .counter-folder-btn:not(.counter-folder-btn--reset)):enabled {
+  color: white;
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+}
+body :is(.btn-primary, .btn.primary, #openFolderBtn, .lc-btn-primary, .tnc-button-primary,
+  .d2h-primary, .counter-generate, .counter-folder-btn:not(.counter-folder-btn--reset)):enabled:hover {
+  background: var(--ui-accent-hover);
+  border-color: var(--ui-accent-hover);
+}
+body :is(.tnc-drop-zone, .d2h-dropzone, .slicer-drop-zone) {
+  border-radius: 16px;
+  border-color: #b9b9e9;
+  background-color: #f8f9ff;
+}
+body :is(.tnc-drop-zone, .d2h-dropzone, .slicer-drop-zone):hover,
+body .slicer-workflow-card.is-active {
+  border-color: var(--ui-accent);
+  background-color: var(--ui-accent-soft);
+}
+body .campaign-counter-page { background: var(--ui-surface); }
+body .counter-card { background: white; border: var(--ui-border-default); }
+body.flat-design .toolbar { flex-wrap: wrap; gap: 12px; }
+body.flat-design .toolbar-right { flex-wrap: wrap; }
+body.flat-design .title-with-loading { flex-wrap: wrap; gap: 6px; }
+body.flat-design .title-with-loading h1 { font-size: 16px; }
+body.flat-design .loading-indicator[style*="visibility: hidden"],
+body.flat-design .loading-indicator[style*="visibility:hidden"] { display: none; }
+body.flat-design .toolbar-left { min-width: min(100%, 235px); }
+body.flat-design .panel { overflow: hidden; }
+body.flat-design .sidebar-header h2 { font-size: 16px; }
+body.flat-design .content-area { background: var(--ui-surface); gap: 12px; padding: 12px; }
+body .calendar-header, body.is-embedded .calendar-header {
+  background: var(--ui-accent);
+  border-radius: 12px 12px 0 0;
+}
+body .calendar-header h1, body.is-embedded .calendar-header h1 { color: white; }
+body .calendar-header button { border-radius: 7px; }
+body .counter-connection-status { border-radius: 20px; }
+
+/* Visual hierarchy for the shell and standalone tools. Do not style document content. */
+body {
+  font-size: var(--ui-type-body);
+  font-weight: var(--ui-weight-regular);
+}
+body .content-page:not([data-route-page="/"]) .content-title {
+  font-size: var(--ui-type-page);
+  font-weight: 700;
+  line-height: 1.25;
+}
+body :is(.home-dashboard .markdown-section h2, .docs-content h2, .modal-title,
+  .welcome-dialog h2, .calendar-header h1, .text-correction-app h1) {
+  font-size: var(--ui-type-section);
+  font-weight: var(--ui-weight-semibold);
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+body :is(.docs-content h3, .counter-card h2, .generator-card h2, .bookmarklet-card h3,
+  #bookmarklet-intro-title, .tnc-panel h2, .sidebar-header h2, .title-with-loading h1,
+  .slicer-workflow-card strong, .slicer-workflow-panel h2, .workspace-empty-state strong,
+  .d2h-dropzone-inner strong, .lc-compat-modal h2, .page h3) {
+  font: var(--ui-weight-semibold) var(--ui-type-panel)/1.35 var(--ui-font);
+  color: var(--ui-text);
+  letter-spacing: normal;
+}
+body :is(.panel-header h3, .sidebar-title strong, .sidebar-section h3, .lc-panel-heading strong,
+  .d2h-panel-head strong, .tnc-drop-zone strong, .slicer-workflow-panel h3,
+  .xml-workflow-heading strong, .docs-details summary) {
+  font: var(--ui-weight-semibold) var(--ui-type-body)/1.4 var(--ui-font);
+  color: var(--ui-text);
+  letter-spacing: normal;
+  text-transform: none;
+}
+body :is(.content-page:not([data-route-page="/"]) .content-description, .docs-content p,
+  .docs-content li, .bookmarklet-card p, .text-correction-lead, .empty-state p,
+  .activity-empty, .folder-empty, .tnc-empty, .lc-preview-panel p, .slicer-empty) {
+  font-size: var(--ui-type-body);
+  line-height: 1.5;
+  font-weight: var(--ui-weight-regular);
+  color: var(--ui-text-secondary);
+}
+body :is(.form-label, .counter-field-label, .radio-label, .tnc-field > span,
+  .field > label, .lc-source-field label, .lc-compatibility-options label,
+  .text-correction-pane-label, .slicer-folder-pick > span, .slicer-path-preview > span,
+  .generator-card th, .docs-content th,
+  .lc-compatibility-metrics > span, .lc-compat-metric-button) {
+  font-size: var(--ui-type-caption);
+  font-weight: var(--ui-weight-semibold);
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ui-text-secondary);
+}
+body :is(.nav-group-label, .section-eyebrow, .panel-eyebrow, .counter-eyebrow,
+  .counter-summary-label, .lc-eyebrow, .bookmarklet-eyebrow, .tnc-eyebrow,
+  .tnc-card-label, .slicer-kicker, .content-page:not([data-route-page="/"]) .content-eyebrow, .updates-selector span,
+  .home-dashboard [data-section="system-info"] strong) {
+  font-size: var(--ui-type-caption);
+  font-weight: var(--ui-weight-semibold);
+  letter-spacing: .06em;
+  color: var(--ui-muted);
+}
+body :is(.tool-version-badge, .file-count-badge, .tool-privacy-badge, .tnc-count,
+  .tnc-support-badge, .counter-connection-status, .file-status, .tool-count-badge) {
+  font-size: var(--ui-type-caption);
+  font-weight: var(--ui-weight-semibold);
+}
+body :is(.section-copy, .form-hint, .radio-hint, .folder-heading p, .activity-heading p,
+  .counter-field-hint, .file-metadata, .workspace-empty-state span, .legend-text,
+  .lc-worker-hint, .table-help, .table-meta, .slicer-muted, .slicer-workflow-card small,
+  .text-correction-pane-stats, .d2h-dropzone-inner small, .d2h-panel-meta, .tnc-drop-zone span,
+  .sidebar-footer p, .content-title .tool-version-badge, .table-empty-copy,
+  .holiday-sync-status, .file-tree .empty-state) {
+  font-size: var(--ui-type-caption);
+  font-weight: var(--ui-weight-regular);
+  color: var(--ui-muted);
+  line-height: 1.45;
+}
+body :is(.btn, .bookmarklet-btn, .bookmarklet-filter-btn, .counter-folder-btn,
+  .counter-generate, .counter-step-back, .counter-edit, .lc-btn, .lc-toggle, .d2h-mini-button,
+  .d2h-primary, .d2h-text-link, .d2h-text-button, .slicer-primary, .slicer-secondary,
+  .tnc-button, .tnc-segmented button, .tnc-log-clear, .calendar-header button,
+  .text-correction-case-btn, .text-correction-action-btn, .updates-date-trigger,
+  .updates-date-option, .docs-content button) {
+  font-family: var(--ui-font) !important;
+  font-size: var(--ui-type-control) !important;
+  font-weight: var(--ui-weight-semibold) !important;
+  line-height: var(--ui-control-line-height);
+  letter-spacing: normal;
+}
+body :is(.btn, .bookmarklet-btn, .counter-folder-btn, .slicer-primary, .slicer-secondary,
+  .lc-toggle, .lc-btn) > span:not(.sr-only) { font: inherit; }
+body :is(input:not([type]), input[type="text"], input[type="url"], input[type="number"],
+  input[type="search"], input[type="email"], select, textarea):not([data-ui-control-size="custom"], :disabled, [aria-invalid="true"]) {
+  color: var(--ui-text);
+}
+body :is(input, textarea)::placeholder { color: var(--ui-muted); opacity: 1; }
+body :is(.btn.secondary, .btn-secondary, .lc-btn-secondary, .slicer-secondary,
+  .tnc-button-secondary, .text-correction-case-btn, .text-correction-action-btn,
+  .bookmarklet-filter-btn):enabled:not(:hover, .active, .is-active, [aria-pressed="true"]) {
+  color: var(--ui-text-secondary);
+}
+body .lc-compatibility-metrics > :is(span,button) {
+  flex: 1 0 max-content;
+  min-width: max-content;
+  border-radius: var(--ui-radius-control);
+  text-align: center;
+}
+body .lc-compatibility-metrics > :is(span,button) strong {
+  font-size: var(--ui-type-body);
+  font-weight: var(--ui-weight-semibold);
+  color: var(--ui-text);
+}
+body .lc-compatibility-metrics { flex-wrap: wrap; gap: 6px; }
+body .lc-compatibility-options { flex-wrap: wrap; flex: 1 1 100%; border: 0; }
+body .lc-compatibility-options label { flex: 1 1 150px; min-width: 0; }
+body .lc-compatibility-options .lc-input { width: 100%; }
+body .lc-editor-actions--compact { flex-wrap: wrap; border: 0; padding: 0; }
+body .sidebar-link { font-size: var(--ui-type-body); }
+body .content-title .tool-privacy-badge { font-size: var(--ui-type-caption); }
+body :is(.inline-feedback, .package-status, .lc-toggle, .tnc-destination strong,
+  .slicer-folder-pick strong, .table-empty-title) {
+  font-size: var(--ui-type-control);
+  font-weight: var(--ui-weight-regular);
+}
+body :is(.table-empty-title, .lc-toggle, .slicer-folder-pick strong, .tnc-destination strong) {
+  color: var(--ui-text-secondary);
+}
+body .package-status:not(.is-error, .is-success) { color: var(--ui-muted); }
+body .lc-compatibility-metrics .lc-toggle { font-size: var(--ui-type-caption); }
+body .lc-compatibility-metrics .lc-toggle span { font: inherit; }
+body .content-title .tool-version-badge { font-weight: var(--ui-weight-semibold); }
+body .legend-color.joint-leave span { font-size: var(--ui-type-caption); }
+@media (max-width: 620px) {
+  body .content-page:not([data-route-page="/"]) .content-title { font-size: var(--ui-type-section); }
+}
