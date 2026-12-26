@@ -2166,7 +2166,7 @@ html {
 /* Calendar Days Grid - Enhanced Flat */
 .days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   background: var(--gray-100);
   padding: 2px;
@@ -2718,7 +2718,7 @@ html {
   color: var(--leave-red-border);
   background: #fff;
   border: 1px solid var(--leave-red-border);
-  font-size: 8px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   line-height: 1;
 }
@@ -2826,7 +2826,7 @@ body.is-embedded .weekday-header {
   padding: 8px 6px;
   background: var(--gray-100);
   border-bottom: 1px solid var(--border);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
 }
 
@@ -2846,8 +2846,31 @@ body.is-embedded .day-number {
 }
 
 body.is-embedded .day-name {
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .calendar .days .day-name { display: none; }
+  .calendar .days .day {
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0;
+  }
+  .calendar .days .weekday-header {
+    min-width: 0;
+    padding-inline: 0;
+    text-align: center;
+    font-size: var(--ui-type-caption);
+  }
+  .calendar .days .day-number { font-size: var(--ui-type-body); }
+  body .total-count {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body .total-count .count-item { min-width: 0; max-width: none; }
 }
 
 body.is-embedded .holiday-description {
@@ -2887,7 +2910,7 @@ body.is-embedded .count-item::before {
 
 body.is-embedded .count-label,
 body.is-embedded .stat-label {
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 400;
 }
 

@@ -2,6 +2,15 @@
 
 All notable user-facing changes to BETA are tracked here.
 
+## Home v1.2.0 - 26 December 2026
+
+- Aligned small tool labels and hints to a 12px minimum and adapted calendar and database layouts for narrow screens.
+
+- Expanded all tool workspaces to full width with compact headers and lighter panel dividers.
+- Added starting actions to empty workspaces, numbered the Database Generator workflow and grouped text formatting above the editors.
+- Refined the campaign activity layout, document drop areas, layout tools, bookmarklet instructions and calendar controls.
+- Grouped all tools by task in the sidebar and overview. Each overview link explains what the tool does.
+
 ## Core v6.17.0 - 26 December 2026
 
 - Restored shareable paths on the server and direct local files such as `local/layout-checker.html`. Older tool bookmarks still open.

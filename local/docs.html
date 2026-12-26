@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="css/tokens.css?v=6.17.0">
   <link rel="stylesheet" href="css/theme.css?v=6.16.28">
-  <link rel="stylesheet" href="css/app.css?v=6.17.0">
-  <link rel="stylesheet" href="css/controls.css?v=6.17.0">
+  <link rel="stylesheet" href="css/app.css?v=6.17.3">
+  <link rel="stylesheet" href="css/controls.css?v=6.17.5">
   <link rel="stylesheet" href="vendor/font-awesome/6.5.2/css/all.min.css">
 
   <title>BETA - Budd Email Tools &amp; Automation</title>
@@ -31,53 +31,65 @@
 
       <nav class="sidebar-navigation">
         <a class="sidebar-link overview-link" href="./" data-route><i class="fa-solid fa-house" aria-hidden="true"></i><span>Overview</span></a>
-        <div class="nav-group">
-          <p class="nav-group-label">Database</p>
-          <a class="sidebar-link" href="database-checker" data-route>
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <span>Database Checker</span>
-          </a>
-          <a class="sidebar-link" href="database-generator" data-route>
-            <i class="fa-solid fa-database" aria-hidden="true"></i>
-            <span>Database Generator</span>
-          </a>
-        </div>
-
-        <div class="nav-group">
-          <p class="nav-group-label">Tools</p>
-          <a class="sidebar-link" href="bookmarklet" data-route>
-            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
-            <span>Bookmarklet</span>
-          </a>
-          <a class="sidebar-link" href="campaign-counter" data-route>
+        <div class="nav-group tool-group">
+          <p class="nav-group-label">Campaign setup</p>
+          <a class="sidebar-link" href="campaign-counter" data-route data-summary="Generate a campaign ID and check existing folders.">
             <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
             <span>Campaign Counter</span>
           </a>
-          <a class="sidebar-link" href="config-edm" data-route>
+          <a class="sidebar-link" href="config-edm" data-route data-summary="Edit the subject, links and settings in an XML file.">
             <i class="fa-solid fa-sliders" aria-hidden="true"></i>
             <span>Config eDM</span>
           </a>
-          <a class="sidebar-link" href="doc-to-html" data-route>
-            <i class="fa-solid fa-file-word" aria-hidden="true"></i>
-            <span>DOCX to HTML</span>
+        </div>
+
+        <div class="nav-group tool-group">
+          <p class="nav-group-label">Customer data</p>
+          <a class="sidebar-link" href="database-generator" data-route data-summary="Build campaign files from customer email addresses.">
+            <i class="fa-solid fa-database" aria-hidden="true"></i>
+            <span>Database Generator</span>
           </a>
-          <a class="sidebar-link" href="layout-checker" data-route>
-            <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
-            <span>Layout Checker</span>
+          <a class="sidebar-link" href="database-checker" data-route data-summary="Validate the four database files before delivery.">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span>Database Checker</span>
           </a>
-          <a class="sidebar-link" href="layout-slicer" data-route>
-            <i class="fa-solid fa-scissors" aria-hidden="true"></i>
-            <span>Layout Slicer</span>
-          </a>
-          <a class="sidebar-link" href="tnc-uploader" data-route>
-            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-            <span>TNC Uploader</span>
-          </a>
-          <a class="sidebar-link" href="text-correction" data-route>
+        </div>
+
+        <div class="nav-group tool-group">
+          <p class="nav-group-label">Copy &amp; documents</p>
+          <a class="sidebar-link" href="text-correction" data-route data-summary="Change letter case and remove extra spaces.">
             <i class="fa-solid fa-spell-check" aria-hidden="true"></i>
             <span>Text Correction</span>
           </a>
-          <a class="sidebar-link" href="wfh-tracker" data-route>
+          <a class="sidebar-link" href="doc-to-html" data-route data-summary="Convert a Word document into editable HTML.">
+            <i class="fa-solid fa-file-word" aria-hidden="true"></i>
+            <span>DOCX to HTML</span>
+          </a>
+          <a class="sidebar-link" href="tnc-uploader" data-route data-summary="Rename and save terms and conditions PDFs.">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span>TNC Uploader</span>
+          </a>
+        </div>
+
+        <div class="nav-group tool-group">
+          <p class="nav-group-label">Email layout</p>
+          <a class="sidebar-link" href="layout-slicer" data-route data-summary="Copy a template or slice a design into images.">
+            <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+            <span>Layout Slicer</span>
+          </a>
+          <a class="sidebar-link" href="layout-checker" data-route data-summary="Preview email HTML and check for layout issues.">
+            <i class="fa-solid fa-ruler-combined" aria-hidden="true"></i>
+            <span>Layout Checker</span>
+          </a>
+        </div>
+
+        <div class="nav-group tool-group">
+          <p class="nav-group-label">Daily utilities</p>
+          <a class="sidebar-link" href="bookmarklet" data-route data-summary="Add shortcuts for repetitive browser tasks.">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <span>Bookmarklet</span>
+          </a>
+          <a class="sidebar-link" href="wfh-tracker" data-route data-summary="Track days at home and in the office.">
             <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
             <span>WFH Tracker</span>
           </a>
@@ -118,7 +130,7 @@
   </div>
 
    <script src="js/version-config.js?v=6.17.0"></script>
-  <script src="js/tool-versions.js?v=6.17.0"></script>
-   <script src="js/app.js?v=6.17.0.2" defer></script>
+  <script src="js/tool-versions.js?v=6.17.4"></script>
+   <script src="js/app.js?v=6.17.4" defer></script>
 </body>
 </html>

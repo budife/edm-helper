@@ -77,7 +77,7 @@ body {
   background: #fff;
   border: 1px solid var(--border);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   cursor: pointer;
 }
 
@@ -160,7 +160,7 @@ body {
 .tnc-activity-empty {
   margin-top: 2px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   line-height: 1.35;
 }
 
@@ -169,7 +169,7 @@ body {
 .tnc-activity-item time {
   flex: 0 0 auto;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   white-space: nowrap;
 }
 
@@ -193,7 +193,7 @@ body {
 .tnc-field span {
   display: block;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -232,7 +232,7 @@ body {
   color: var(--text-muted);
   background: var(--gray-100);
   border: 1px solid var(--border);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -301,7 +301,7 @@ body {
 
 .tnc-destination code {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .tnc-destination.is-selected {
@@ -414,7 +414,7 @@ body {
 
 .tnc-drop-zone span {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .tnc-dropped-list {
@@ -456,7 +456,7 @@ body {
 .tnc-dropped-list li small {
   margin-left: 4px;
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-style: italic;
 }
 
@@ -538,7 +538,7 @@ body {
   padding: 2px 5px;
   color: currentColor;
   border: 1px solid currentColor;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
   line-height: 1;
   letter-spacing: .04em;
@@ -638,7 +638,7 @@ body {
 
 .tnc-file-row span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -661,7 +661,7 @@ body {
   color: #fff;
   background: var(--accent-primary);
   border: 1px solid var(--accent-primary);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
@@ -683,7 +683,7 @@ body {
 .tnc-link-name-field span,
 .tnc-extension-field span {
   color: var(--text-muted);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -763,7 +763,7 @@ body {
 .tnc-file-meta {
   min-width: 0;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .tnc-file-action,
@@ -796,7 +796,7 @@ body {
   color: var(--text-muted);
   background: var(--gray-100);
   border: 1px solid var(--border);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--font-weight-semibold);
 }
 

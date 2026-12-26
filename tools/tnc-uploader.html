@@ -11,8 +11,8 @@
 
   <link rel="stylesheet" href="../css/tokens.css?v=6.17.0">
   <link rel="stylesheet" href="../css/theme.css?v=6.16.28">
-   <link rel="stylesheet" href="../css/pages-tnc-uploader.css?v=0.3.13">
-  <link rel="stylesheet" href="../css/controls.css?v=6.17.0">
+   <link rel="stylesheet" href="../css/pages-tnc-uploader.css?v=6.17.5">
+  <link rel="stylesheet" href="../css/controls.css?v=6.17.5">
 
   <title>TNC Uploader - BETA</title>
   <meta name="theme-color" content="#0f172a">
@@ -109,9 +109,8 @@
         <section class="tnc-panel tnc-preview" aria-labelledby="tnc-preview-title">
           <div class="tnc-panel-title-row">
             <div>
-              <span class="tnc-eyebrow">Dropped files</span>
-              <h2 id="tnc-preview-title">PDF queue & saved files</h2>
-              <p>Each PDF keeps its generated link and save status locally.</p>
+              <h2 id="tnc-preview-title">PDF queue and history</h2>
+              <p>Review file names and copy links after saving.</p>
             </div>
             <div class="tnc-preview-actions">
               <span class="tnc-count" id="fileCount">0 files</span>
@@ -128,7 +127,8 @@
           <div class="tnc-file-list" id="fileList">
             <div class="tnc-empty">
               <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-              <p>No PDF selected or saved yet.</p>
+              <strong>Your queue is empty</strong>
+              <p>Choose a PDF to preview its destination and file name.</p>
             </div>
           </div>
         </section>
@@ -136,7 +136,6 @@
         <aside class="tnc-panel tnc-activity" aria-labelledby="tnc-activity-title">
           <div class="tnc-activity-heading">
             <div>
-              <span class="tnc-eyebrow">Local log</span>
               <h2 id="tnc-activity-title">Recent activity</h2>
               <p>Latest actions on this device.</p>
             </div>
@@ -164,6 +163,6 @@
   <script src="../js/footer.js" defer></script>
   <script src="../js/version-config.js?v=6.17.0" defer></script>
   <script src="../js/privacy-settings.js?v=6.16.19" defer></script>
-  <script src="../js/pages-tnc-uploader.js?v=0.3.13" defer></script>
+  <script src="../js/pages-tnc-uploader.js?v=6.17.4" defer></script>
 </body>
 </html>

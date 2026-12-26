@@ -3014,6 +3014,7 @@ function initializeFileTree() {
   
   if (openFolderBtn) {
     openFolderBtn.addEventListener('click', openFolder);
+    document.querySelector('[data-action-target="openFolderBtn"]')?.addEventListener('click', () => openFolderBtn.click());
   }
   
   if (refreshTreeBtn) {

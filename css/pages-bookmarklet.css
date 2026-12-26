@@ -734,7 +734,7 @@ main {
   gap: 8px;
   margin: 12px 0;
   color: var(--app-accent-dark, #9f3f45);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .bookmarklet-flow code {
@@ -751,7 +751,7 @@ main {
   margin: 0 0 14px;
   padding-left: 18px;
   color: var(--app-muted);
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   line-height: 1.45;
 }
 
@@ -768,7 +768,7 @@ main {
   display: block;
   margin-bottom: 5px;
   color: var(--app-accent-dark);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -791,7 +791,7 @@ main {
   color: var(--app-muted);
   background: var(--app-soft);
   border-left: 3px solid var(--app-accent);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   line-height: 1.45;
 }
 
@@ -1370,8 +1370,8 @@ body.is-embedded .page-header {
 .instructions h3,
 .tips-section h3 {
   margin: 0 0 12px;
-  color: var(--color-text, #111827);
-  font-size: 15px;
+  color: var(--ui-text);
+  font-size: var(--ui-type-panel);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -1485,9 +1485,14 @@ body.is-embedded .page-header {
 }
 
 .bookmarklet-header h3 {
-  color: var(--color-text, #111827);
-  font-size: 15px;
+  color: var(--ui-text);
+  font-size: var(--ui-type-panel);
   font-weight: 600;
+}
+
+.bookmarklet-section :is(.bookmarklet-flow, .bookmarklet-card-notes) code {
+  font-size: var(--ui-type-caption);
+  overflow-wrap: anywhere;
 }
 
 .bookmarklet-card p {
@@ -1538,13 +1543,20 @@ body.is-embedded .page-header {
 }
 
 .shortcuts-grid {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 212px), 1fr));
   gap: 8px;
 }
 
 .shortcut-item {
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: var(--ui-type-caption);
+}
+
+.shortcut-item span {
+  flex-basis: 100%;
+  color: var(--ui-text-secondary);
 }
 
 .shortcut-item:hover {

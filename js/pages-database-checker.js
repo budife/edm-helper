@@ -790,6 +790,9 @@ class DatabaseChecker {
 
   bindEvents(){
     document.getElementById('folderOpenBtn').addEventListener('click', ()=>this.openFolder());
+    document.querySelector('[data-action-target="folderOpenBtn"]')?.addEventListener('click', () => {
+      document.getElementById('folderOpenBtn').click();
+    });
 
     this.checkBtn = document.getElementById('checkBtn');
     this.checkBtn.addEventListener('click', ()=>{

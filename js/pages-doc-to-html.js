@@ -685,7 +685,7 @@
     els.dropzone.classList.toggle('busy', busy);
     els.chooseBtn.innerHTML = busy
       ? '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Converting...'
-      : 'browse from folder';
+      : 'Choose DOCX file';
   }
 
   function renderPreview(html) {
@@ -1045,7 +1045,11 @@
 
   els.chooseBtn.addEventListener('click', (event) => { event.stopPropagation(); els.fileInput.click(); });
   els.dropzone.addEventListener('click', () => els.fileInput.click());
-  els.dropzone.addEventListener('keydown', (event) => { if (['Enter', ' '].includes(event.key)) els.fileInput.click(); });
+  els.dropzone.addEventListener('keydown', (event) => {
+    if (event.target !== els.dropzone || !['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    els.fileInput.click();
+  });
   els.fileInput.addEventListener('change', () => convertFile(els.fileInput.files[0]));
   ['dragenter', 'dragover'].forEach((name) => els.dropzone.addEventListener(name, (event) => { event.preventDefault(); els.dropzone.classList.add('dragging'); }));
   ['dragleave', 'drop'].forEach((name) => els.dropzone.addEventListener(name, (event) => { event.preventDefault(); els.dropzone.classList.remove('dragging'); }));

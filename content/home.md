@@ -1,21 +1,16 @@
 ---
 title: BETA
-description: Prepare data, check layouts and manage email campaigns.
+description: Choose a tool for your current task.
 icon: fa-solid fa-layer-group
 category: Home
 ---
 
-## Quick Access
-
-- [Config eDM](/config-edm)
-- [Layout Checker](/layout-checker)
-- [Layout Slicer](/layout-slicer)
-- [Campaign Counter](/campaign-counter)
-- [Text Correction](/text-correction)
-
 ## Recent Updates
 
 ### 26 December 2026
+- **Tools** - Clearer labels and hints, a seven-column mobile calendar and a compact empty customer table.
+- **Workspace** - All 11 tools now use the full workspace, with clearer starting actions, numbered database steps and a side-by-side text editor on desktop.
+- **Home v1.2.0** - Find all 11 tools by task in the overview and sidebar, with a short description for each tool.
 - **Core v6.17.0** - Open individual HTML files from the local folder, explore the new overview and use consistent headings, labels and controls across all 11 tools.
 - **Core v6.16.49** - Open index.html directly without a server. Each tool loads on demand.
 - **Core v6.16.48** - Switch tools without changing the address bar. Return visits reuse page content.

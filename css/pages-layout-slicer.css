@@ -51,7 +51,7 @@ select {
   min-height: 18px;
   padding: 1px 7px;
   color: #9a6700;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-style: italic;
   font-weight: 400;
   line-height: 1.2;
@@ -64,7 +64,7 @@ select {
 .slicer-kicker {
   margin: 0 0 6px;
   color: var(--accent-primary, #f3838b);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -346,7 +346,7 @@ select {
 
 .slicer-template-contents-head span {
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -355,7 +355,7 @@ select {
 .slicer-template-contents-head > span:last-child {
   flex: 0 0 auto;
   color: #047857;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -378,7 +378,7 @@ select {
   overflow-wrap: anywhere;
   color: var(--text-muted, #6b7280);
   font-family: Consolas, "Courier New", monospace;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   background: #fff;
   border: 1px solid var(--border, #eef0f3);
 }
@@ -405,7 +405,7 @@ select {
 .slicer-html-rename-row label > span {
   display: block;
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -421,7 +421,7 @@ select {
 .slicer-copy-section-head small {
   max-width: 230px;
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   overflow-wrap: anywhere;
   text-align: right;
 }
@@ -448,7 +448,7 @@ select {
 
 .slicer-template-name-flow span {
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -485,7 +485,7 @@ select {
 
 .slicer-path-segment > span {
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -535,7 +535,7 @@ select {
   overflow-wrap: anywhere;
   color: var(--text-muted, #6b7280);
   font-family: Consolas, "Courier New", monospace;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   background: #f7f7f8;
   border: 1px solid var(--border, #e5e7eb);
 }
@@ -558,14 +558,14 @@ select {
   padding: 11px 9px;
   overflow-wrap: anywhere;
   color: var(--text, #111827);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .slicer-html-rename-row > i,
 .slicer-html-rename-row > small {
   padding-bottom: 12px;
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .slicer-copy-success {
@@ -622,7 +622,7 @@ select {
 .slicer-copy-success code {
   overflow-wrap: anywhere;
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .slicer-success-actions {
@@ -669,7 +669,7 @@ select {
 .slicer-folder-pick span {
   grid-column: 1 / -1;
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -711,7 +711,7 @@ select {
 .slicer-html-tools span,
 .slicer-path-preview > span {
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -783,7 +783,7 @@ select {
   display: block;
   margin-bottom: 4px;
   color: var(--text-muted, #6b7280);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -877,7 +877,7 @@ select {
 
 .slicer-form-grid span {
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -970,7 +970,7 @@ select {
   width: 22px;
   height: 22px;
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   background: var(--border, #e5e7eb);
   border-radius: 50%;
@@ -1126,7 +1126,7 @@ select {
 
 .slicer-panel-toolbar > span {
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .slicer-preview-tools {
@@ -1159,7 +1159,7 @@ select {
 
 .slicer-toolbar-field span {
   color: var(--text-muted, #6b7280);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -1445,7 +1445,7 @@ select {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   border-radius: 4px;
@@ -1615,7 +1615,7 @@ select {
 .slicer-slice-meta {
   color: var(--text-muted, #6b7280);
   font-family: Consolas, "Courier New", monospace;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .slicer-slice-fields {
@@ -1625,7 +1625,7 @@ select {
 }
 
 .slicer-slice-label {
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   color: var(--text-muted, #4b5563);
   letter-spacing: 0.02em;

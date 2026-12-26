@@ -165,9 +165,9 @@ const TOOL_PRIVACY = {
   '/database-checker': 'External checks optional',
   '/database-generator': 'Local only',
 
-  '/doc-to-html': 'Local + CDN assets',
-  '/layout-checker': 'External + CDN assets',
-  '/layout-slicer': 'Local + CDN assets',
+  '/doc-to-html': 'Local only',
+  '/layout-checker': 'External URL checks',
+  '/layout-slicer': 'Local only',
   '/tnc-uploader': 'Local only',
   '/text-correction': 'Local only',
   '/wfh-tracker': 'Local only',
@@ -609,30 +609,32 @@ function setActiveDocsTab(container, anchor) {
 }
 
 function enhanceHomeDashboard(container) {
-  const quickAccess = container.querySelector('[data-section="quick-access"]');
-  quickAccess?.querySelectorAll('li').forEach((item) => {
-    const link = item.querySelector('a[data-route-path]');
-    const meta = link ? TOOL_META[link.dataset.routePath] : null;
-    if (!link || !meta) return;
-
-    Array.from(item.childNodes)
-      .filter((node) => node.nodeType === Node.TEXT_NODE)
-      .forEach((node) => node.remove());
-
-    item.classList.add('quick-access-item');
-    link.insertAdjacentHTML(
-      'afterbegin',
-      `<span class="quick-access-icon"><i class="${meta.icon}" aria-hidden="true"></i></span>`
-    );
+  const directory = document.createElement('div');
+  directory.className = 'tool-directory';
+  sidebar.querySelectorAll('.tool-group').forEach(group => {
+    const section = document.createElement('section');
+    const heading = document.createElement('h2');
+    heading.textContent = group.querySelector('.nav-group-label').textContent;
+    section.append(heading);
+    const links = group.querySelectorAll('[data-summary]');
+    if (links.length === 3) section.classList.add('wide-group');
+    links.forEach(source => {
+      const path = source.dataset.routePath;
+      const meta = TOOL_META[path];
+      const link = document.createElement('a');
+      link.href = source.href;
+      link.dataset.route = '';
+      link.dataset.routePath = path;
+      link.innerHTML = `
+        <i class="${meta.icon}" aria-hidden="true"></i>
+        <span><strong>${escapeHtml(meta.label)}</strong>
+          <small>${escapeHtml(source.dataset.summary)}</small></span>
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>`;
+      section.append(link);
+    });
+    directory.append(section);
   });
-
-  const sitemap = container.querySelector('[data-section="tool-sitemap"]');
-  sitemap?.querySelectorAll('.markdown-subsection').forEach((section) => {
-    const heading = section.querySelector('h3');
-    const count = section.querySelectorAll('li').length;
-    if (!heading) return;
-    heading.insertAdjacentHTML('beforeend', `<span class="section-count">${count}</span>`);
-  });
+  container.prepend(directory);
 
   const updates = container.querySelector('[data-section="recent-updates"]');
   if (updates) {
@@ -903,6 +905,7 @@ function styleEmbeddedTool(frame) {
     const frameDocument = frame.contentDocument;
     const frameWindow = frame.contentWindow;
     if (!frameDocument || !frameWindow) return;
+    frameDocument.body.classList.add('is-embedded');
     const scrollableToolPaths = [
       '/bookmarklet.html',
       '/campaign-counter.html',
@@ -936,12 +939,17 @@ function styleEmbeddedTool(frame) {
         overflow-y: ${allowsPageScroll ? 'auto' : 'hidden'} !important;
         overscroll-behavior: contain;
       }
-      main#main-content > .sidebar,
-      main#main-content > .main-content,
-      .content-area,
-      .panel,
-      .panel-body {
-        min-height: 0 !important;
+      @media (max-width: 768px) {
+        main#main-content { overflow-y: auto !important; }
+      }
+      @media (min-width: 769px) {
+        main#main-content > .sidebar,
+        main#main-content > .main-content,
+        .content-area,
+        .panel,
+        .panel-body {
+          min-height: 0 !important;
+        }
       }
       ${isCampaignCounter ? `
         .campaign-section {

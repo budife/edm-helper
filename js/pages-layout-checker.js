@@ -1258,6 +1258,10 @@ const highlightKrhredToggle = document.getElementById('highlightKrhredToggle');
   const collapseSourceBtn = document.getElementById('collapseSourceBtn');
   const sourceBar = document.querySelector('.lc-source-bar');
   if (collapseSourceBtn && sourceBar) {
+    document.querySelector('[data-focus-target="originalUrlInput"]')?.addEventListener('click', () => {
+      if (sourceBar.classList.contains('is-collapsed')) collapseSourceBtn.click();
+      originalUrlInput.focus();
+    });
     collapseSourceBtn.addEventListener('click', () => {
       sourceBar.classList.toggle('is-collapsed');
     });

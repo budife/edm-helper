@@ -560,7 +560,8 @@
       elements.fileList.innerHTML = `
         <div class="tnc-empty">
           <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-            <p>No PDF selected or saved yet.</p>
+          <strong>Your queue is empty</strong>
+          <p>Choose a PDF to preview its destination and file name.</p>
         </div>
       `;
       return;

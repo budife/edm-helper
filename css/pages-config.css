@@ -2230,7 +2230,7 @@ input-wrapper .char-count#linkCharCount,
   padding: 6px 10px; /* Standardized padding */
   background: #dc2626; /* Default red color */
   color: white;
-  font-size: 11px; /* Standardized font size */
+  font-size: var(--ui-type-caption); /* Standardized font size */
   font-weight: 500;
   border-radius: 0;
   white-space: nowrap; /* Prevent text wrapping */
@@ -2823,7 +2823,7 @@ body.initializing .content .field [class*="tooltip"] {
   }
   
   .char-count {
-    font-size: 10px;
+    font-size: var(--ui-type-caption);
     padding: 2px 6px;
   }
   
@@ -2873,7 +2873,7 @@ body.initializing .content .field [class*="tooltip"] {
   
   .sidebar-header .btn {
     padding: 4px 8px;
-    font-size: 11px;
+    font-size: var(--ui-type-control);
     height: 24px;
   }
   
@@ -2887,7 +2887,7 @@ body.initializing .content .field [class*="tooltip"] {
   }
   
   .file-tree {
-    font-size: 10px;
+    font-size: var(--ui-type-control);
   }
   
   .file-tree .folder > .label,
@@ -2915,7 +2915,7 @@ body.initializing .content .field [class*="tooltip"] {
   }
   
   .campaign-count-indicator {
-    font-size: 10px;
+    font-size: var(--ui-type-caption);
   }
   
   .controls {
@@ -2943,7 +2943,7 @@ body.initializing .content .field [class*="tooltip"] {
   }
   
   .char-count {
-    font-size: 9px;
+    font-size: var(--ui-type-caption);
     padding: 1px 4px;
   }
   
@@ -3122,7 +3122,7 @@ main .layout {
 .panel-eyebrow,
 .status-label {
   color: var(--ui-muted, #71717a);
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -3142,7 +3142,7 @@ main .layout {
   min-height: 32px;
   padding: 6px 10px;
   border: 1px solid var(--ui-border, #e5e7eb);
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-weight: 500;
 }
 
@@ -3170,7 +3170,7 @@ main .layout {
 .file-tree {
   color: var(--ui-text-secondary, #3f3f46);
   font-family: var(--ui-font-mono, Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--ui-type-control);
 }
 
 .file-tree .folder > .label,
@@ -3215,7 +3215,7 @@ main .layout {
   overflow: hidden;
   color: var(--ui-text-secondary, #3f3f46);
   font-family: var(--ui-font-mono, Consolas, monospace);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -3232,7 +3232,7 @@ main .layout {
   min-height: 26px;
   justify-content: center;
   padding: 3px 7px;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   background: var(--ui-surface, #f7f7f8);
   border: 1px solid var(--ui-border, #e5e7eb);
@@ -3264,7 +3264,7 @@ main .layout {
 .content .field label {
   margin: 0 0 5px;
   color: var(--ui-text-secondary, #3f3f46);
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -3308,7 +3308,7 @@ main .layout {
   transform: translateY(-50%);
   color: #92400e;
   font: inherit;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   background: #fef3c7;
   border: 1px solid #fde68a;
@@ -3324,7 +3324,7 @@ main .layout {
   transform: translateY(-50%);
   color: #52525b;
   font: inherit;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   background: #ffffff;
   border: 1px solid #d4d4d8;
@@ -3377,7 +3377,7 @@ main .layout {
 }
 
 .content-header .file-metadata {
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .input-wrapper input.is-locked {
@@ -3407,7 +3407,7 @@ main .layout {
   right: 7px !important;
   min-width: 26px !important;
   padding: 2px 5px !important;
-  font-size: 9px !important;
+  font-size: var(--ui-type-caption) !important;
   font-weight: 500 !important;
   background: var(--ui-surface, #f7f7f8) !important;
   border: 0 !important;
@@ -3428,7 +3428,7 @@ main .layout {
   max-width: min(320px, 90vw);
   padding: 6px 8px;
   border-radius: 0;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   white-space: normal;
   animation: none !important;
 }
@@ -3450,7 +3450,7 @@ main .layout {
   min-height: 34px;
   padding: 7px 12px;
   border: 1px solid var(--ui-border, #e5e7eb);
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-weight: 500;
   transition: none;
 }
@@ -3591,7 +3591,7 @@ main .layout {
   justify-content: center;
   padding: 0 6px;
   color: #52525b;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   background: #f7f7f8;
   border: 1px solid #e5e7eb;
@@ -3618,7 +3618,7 @@ main .layout {
   padding: 6px 9px 6px 28px;
   color: #18181b;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-weight: 400;
   background: #fff;
   border: 1px solid #e5e7eb;
@@ -3632,7 +3632,7 @@ main .layout {
 .file-metadata {
   margin-top: 3px;
   color: #71717a;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
 }
 
 .file-status {
@@ -3641,7 +3641,7 @@ main .layout {
   align-items: center;
   padding: 3px 8px;
   color: #52525b;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -3700,7 +3700,7 @@ main .layout {
 
 .workspace-empty-state span {
   max-width: 360px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .validation-summary {
@@ -3711,7 +3711,7 @@ main .layout {
   gap: 7px;
   padding: 7px 9px;
   color: #52525b;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   background: #f7f7f8;
   border-left: 2px solid #d4d4d8;
 }
@@ -3785,7 +3785,7 @@ main .layout {
 
 .xml-workflow-heading strong {
   color: #18181b;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3794,7 +3794,7 @@ main .layout {
 
 .xml-workflow-progress {
   padding: 2px 6px;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   background: #f7f7f8;
   border: 1px solid #e5e7eb;
@@ -3818,7 +3818,7 @@ main .layout {
   border: 1px solid transparent;
   border-radius: 3px;
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .xml-preview-btn:hover {
@@ -3849,7 +3849,7 @@ main .layout {
   flex: 1;
   min-width: 0;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-family: inherit;
   border: 1px solid #e5e7eb;
   background: #fff;
@@ -3861,7 +3861,7 @@ main .layout {
 }
 
 .xml-preview-search-status {
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   color: #71717a;
   white-space: nowrap;
 }
@@ -3878,7 +3878,7 @@ main .layout {
   border: 1px solid transparent;
   border-radius: 3px;
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .xml-preview-search-btn:hover {

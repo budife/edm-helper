@@ -23,6 +23,19 @@ function getRoutes() {
     .filter((route) => route.content);
 }
 
+test('the overview and fallback group every tool once with a description', () => {
+  const groups = file => read(file).match(/<div class="nav-group tool-group">[\s\S]*?<\/div>/g);
+  const overview = groups('index.html');
+  assert.deepEqual(groups('404.html'), overview);
+  const paths = overview.flatMap(group => {
+    assert.match(group, /class="nav-group-label">[^<]+</);
+    return Array.from(group.matchAll(/href="([^"]+)" data-route data-summary="[^"]+"/g),
+      match => '/' + match[1]);
+  });
+  const expected = getRoutes().filter(r => r.source === 'content' && r.path !== '/');
+  assert.deepEqual(paths.sort(), expected.map(r => r.path).sort());
+});
+
 test('every tool and the docs have a local HTML entry point', () => {
   for (const route of getRoutes()) {
     if (route.path === '/' || route.path === '/maintenance') continue;

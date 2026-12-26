@@ -500,17 +500,17 @@
 
 .lc-compatibility-panel { margin: 0; padding: 8px 10px; background: var(--surface); border: 0; border-bottom: 1px solid var(--gray-200); }
 .lc-compatibility-options { display: flex; flex: 0 0 auto; flex-wrap: nowrap; gap: 5px; padding-right: 8px; border-right: 1px solid var(--gray-200); }
-.lc-compatibility-options label { display: grid; gap: 2px; color: var(--text-muted); font-size: 8px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; }
-.lc-compatibility-options .lc-input { width: 142px; height: 27px; min-width: 0; padding: 4px 7px; font-size: 10px; }
+.lc-compatibility-options label { display: grid; gap: 2px; color: var(--text-muted); font-size: var(--ui-type-caption); font-weight: 700; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; }
+.lc-compatibility-options .lc-input { width: 142px; height: 27px; min-width: 0; padding: 4px 7px; font-size: var(--ui-type-control); }
 .lc-compatibility-metrics { display: flex; align-items: stretch; flex-wrap: nowrap; gap: 5px; margin: 6px 0 0; padding: 3px; overflow-x: auto; background: rgb(244 244 245 / 72%); border: 1px solid var(--gray-200); border-radius: 3px; scrollbar-width: thin; }
-.lc-compatibility-metrics > span { display: grid; min-width: 62px; gap: 1px; padding: 5px 7px; color: var(--text-muted); background: #fff; border: 1px solid var(--gray-200); border-radius: 2px; font-size: 8px; font-weight: 600; letter-spacing: .04em; line-height: 1.1; text-transform: uppercase; white-space: nowrap; }
+.lc-compatibility-metrics > span { display: grid; min-width: 62px; gap: 1px; padding: 5px 7px; color: var(--text-muted); background: #fff; border: 1px solid var(--gray-200); border-radius: 2px; font-size: var(--ui-type-caption); font-weight: 600; letter-spacing: .04em; line-height: 1.1; text-transform: uppercase; white-space: nowrap; }
 .lc-compatibility-metrics > span strong { color: var(--lc-primary-dark); font-size: 15px; font-weight: 700; letter-spacing: 0; line-height: 1; text-transform: none; }
 .lc-compatibility-metrics > span:first-child { border-left: 2px solid var(--lc-primary); }
 .lc-compatibility-metrics > span:nth-child(3) { min-width: 70px; }
 .lc-editor-actions--compact { display: inline-flex; flex: 0 0 auto; flex-wrap: nowrap; gap: 4px; margin-left: auto; padding-left: 8px; border-left: 1px solid var(--gray-200); }
-.lc-editor-actions--compact .lc-btn { min-height: 27px; padding: 4px 7px; font-size: 10px; }
-.lc-editor-actions--compact .lc-toggle { min-height: 27px; padding: 4px 7px; font-size: 10px; }
-.lc-compat-metric-button { display: grid; min-width: 62px; gap: 1px; padding: 5px 7px; color: var(--text-muted); background: #fff; border: 1px solid var(--gray-200); border-radius: 2px; font: inherit; font-size: 9px; font-weight: 600; letter-spacing: .04em; line-height: 1.1; text-align: left; text-transform: uppercase; cursor: pointer; }
+.lc-editor-actions--compact .lc-btn { min-height: 27px; padding: 4px 7px; font-size: var(--ui-type-control); }
+.lc-editor-actions--compact .lc-toggle { min-height: 27px; padding: 4px 7px; font-size: var(--ui-type-caption); }
+.lc-compat-metric-button { display: grid; min-width: 62px; gap: 1px; padding: 5px 7px; color: var(--text-muted); background: #fff; border: 1px solid var(--gray-200); border-radius: 2px; font: inherit; font-size: var(--ui-type-caption); font-weight: 600; letter-spacing: .04em; line-height: 1.1; text-align: left; text-transform: uppercase; cursor: pointer; }
 .lc-compat-metric-button:hover, .lc-compat-metric-button:focus-visible { border-color: var(--lc-primary); outline: none; }
 .lc-compat-metric-button strong { color: var(--lc-primary-dark); font-size: 15px; font-weight: 700; letter-spacing: 0; line-height: 1; text-transform: none; }
 .lc-compat-modal { position: fixed; inset: 0; width: min(560px, calc(100vw - 28px)); max-height: min(620px, calc(100vh - 40px)); margin: auto; padding: 0; color: var(--text); background: #fff; border: 1px solid var(--gray-200); }
@@ -558,9 +558,9 @@
 .lc-typo-item code, .lc-typo-item strong { overflow-wrap: anywhere; }
 .lc-typo-item code { color: #b42318; font-family: var(--font-family-mono, Consolas, monospace); }
 .lc-typo-item i { color: var(--text-muted, #6b7280); text-align: center; }
-.lc-typo-item span { color: var(--text-muted, #6b7280); font-size: 11px; text-align: right; }
-.lc-typo-note { margin: 14px 0 0; color: var(--text-muted, #6b7280); font-size: 11px; }
-.lc-btn small { font-size: 10px; font-weight: 400; }
+.lc-typo-item span { color: var(--text-muted, #6b7280); font-size: var(--ui-type-caption); text-align: right; }
+.lc-typo-note { margin: 14px 0 0; color: var(--text-muted, #6b7280); font-size: var(--ui-type-caption); }
+.lc-btn small { font-size: var(--ui-type-control); font-weight: 400; }
 .lc-typo-empty { display: grid; justify-items: center; gap: 7px; padding: 32px 16px; color: var(--text-muted, #6b7280); text-align: center; }
 .lc-typo-empty i { color: #16a34a; font-size: 24px; }
 .lc-typo-empty strong { color: var(--text, #111827); }
@@ -686,14 +686,14 @@
   }
 
   .lc-source-actions .lc-btn {
-    font-size: 10px;
+    font-size: var(--ui-type-control);
     padding: 5px 8px;
   }
 
   .lc-collapse-btn {
     width: 24px;
     height: 24px;
-    font-size: 11px;
+    font-size: var(--ui-type-caption);
   }
 
   .lc-editor-panel {
@@ -2472,12 +2472,12 @@ body *::after {
 .lc-page-header p {
   margin: 0;
   color: #71717a;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .lc-eyebrow {
   color: #71717a;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -2490,7 +2490,7 @@ body *::after {
   align-items: center;
   padding: 4px 9px;
   color: #52525b;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -2562,7 +2562,7 @@ body *::after {
 
 .lc-source-field label {
   color: #52525b;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -2573,7 +2573,7 @@ body *::after {
 .lc-input-field {
   border-radius: 0;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-weight: 400;
   background: #fff;
   border: 1px solid #d4d4d8;
@@ -2614,7 +2614,7 @@ body *::after {
   min-height: 34px;
   height: 34px;
   padding: 7px 11px;
-  font-size: 10px;
+  font-size: var(--ui-type-control);
   box-sizing: border-box;
 }
 
@@ -2628,7 +2628,7 @@ body *::after {
   padding: 7px 11px;
   color: #3f3f46;
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--ui-type-control);
   font-weight: 500;
   line-height: 1;
   background: #fff;
@@ -2665,7 +2665,7 @@ body *::after {
 .lc-btn-sm {
   min-height: 28px;
   padding: 5px 8px;
-  font-size: 9px;
+  font-size: var(--ui-type-control);
 }
 
 .lc-source-actions .hidden {
@@ -2683,7 +2683,7 @@ body *::after {
   gap: 7px;
   padding: 5px 8px;
   color: #3f3f46;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 500;
   line-height: 1;
   background: #fff;
@@ -2720,7 +2720,7 @@ body *::after {
   gap: 7px;
   padding: 6px 8px;
   color: #52525b;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   background: #fff;
   border-left: 2px solid #f27f86;
 }
@@ -2734,7 +2734,7 @@ body *::after {
   padding: 2px 6px;
   color: #b4232d;
   font: inherit;
-  font-size: 9px;
+  font-size: var(--ui-type-control);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -2793,7 +2793,7 @@ body *::after {
 .lc-panel-heading strong,
 .lc-editor-toolbar strong {
   color: #18181b;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
 }
 
@@ -2892,14 +2892,14 @@ body *::after {
 
 .lc-worker-setting {
   margin-top: 6px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .lc-worker-setting summary {
   color: #71717a;
   cursor: pointer;
   user-select: none;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .lc-worker-setting summary:hover {
@@ -2924,7 +2924,7 @@ body *::after {
 .lc-worker-hint {
   margin: 6px 0 0;
   color: #a1a1aa;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   line-height: 1.4;
 }
 
@@ -2987,7 +2987,7 @@ body *::after {
   padding: 7px 11px;
   color: #52525b;
   font: inherit;
-  font-size: 10px;
+  font-size: var(--ui-type-control);
   font-weight: 500;
   background: transparent;
   border: 1px solid transparent;
@@ -3131,7 +3131,7 @@ body *::after {
 }
 
 .lc-fetch-overlay-provider {
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   color: #64748b;
   margin-top: 2px;
   padding: 3px 10px;
@@ -3247,7 +3247,7 @@ body.is-embedded .lc-page-header {
   }
 
   .lc-page-header p {
-    font-size: 10px;
+    font-size: var(--ui-type-caption);
   }
 
   .lc-main-layout {
@@ -3282,7 +3282,7 @@ body.is-embedded .lc-page-header {
     flex: 1 1 auto;
     min-width: 0;
     white-space: nowrap;
-    font-size: 11px;
+    font-size: var(--ui-type-control);
     padding: 6px 10px;
   }
 
@@ -3331,7 +3331,7 @@ body.is-embedded .lc-page-header {
   }
 
   .lc-editor-actions .lc-btn {
-    font-size: 11px;
+    font-size: var(--ui-type-control);
     padding: 5px 10px;
     white-space: nowrap;
   }

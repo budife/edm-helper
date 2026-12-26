@@ -1963,7 +1963,7 @@ main#main-content {
   color: #71717a;
   background: var(--ui-surface);
   border: 1px solid #e4e4e7;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   line-height: 1.4;
 }
 
@@ -2061,7 +2061,7 @@ main#main-content {
   border-bottom: 1px solid #d4d4d8;
   cursor: default;
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--ui-weight-semibold);
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -2084,7 +2084,7 @@ main#main-content {
   color: #71717a;
   background: #fff;
   border: 1px solid #d4d4d8;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--ui-weight-medium);
 }
 
@@ -2098,7 +2098,7 @@ main#main-content {
   color: #71717a;
   background: #f4f4f5;
   border: 1px solid #e4e4e7;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: var(--ui-weight-medium);
 }
 
@@ -2172,7 +2172,7 @@ main#main-content {
 
 .stat-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: #616161;
@@ -2236,7 +2236,7 @@ main#main-content {
 
 .toolbar-right .btn {
   padding: 9px 11px;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
 }
 
 /* Buttons in Header */
@@ -2450,7 +2450,7 @@ main#main-content {
   color: #52525b;
   background: #f4f4f5;
   border: 1px solid #e4e4e7;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -2505,7 +2505,7 @@ main#main-content {
 .overview-stats span {
   margin-bottom: 5px;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   text-transform: uppercase;
 }
 
@@ -2529,7 +2529,7 @@ main#main-content {
   background: #fff;
   border: 1px solid #e4e4e7;
   border-left: 3px solid #22c55e;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .overview-file.missing {
@@ -2541,7 +2541,7 @@ main#main-content {
 .overview-file strong {
   flex: 0 0 auto;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .overview-units {
@@ -2554,7 +2554,7 @@ main#main-content {
   display: block;
   margin-bottom: 8px;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -2570,7 +2570,7 @@ main#main-content {
   color: #9f3f45;
   background: #fff;
   border: 1px solid #f3d5d6;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .overview-note {
@@ -2579,7 +2579,7 @@ main#main-content {
   color: #71717a;
   background: #fafafa;
   border-left: 3px solid #d4d4d8;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   line-height: 1.5;
 }
 
@@ -2654,7 +2654,7 @@ main#main-content {
   display: inline-block;
   margin-bottom: 5px;
   color: #9f3f45;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -2705,7 +2705,7 @@ main#main-content {
 
 .package-file-card > div span {
   color: #71717a;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-file-card.valid {
@@ -2719,7 +2719,7 @@ main#main-content {
 .package-file-state {
   flex: 0 0 auto;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -2738,12 +2738,12 @@ main#main-content {
   gap: 12px;
   margin-bottom: 9px;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .error-summary-head strong {
   color: #3f3f46;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .error-summary-grid {
@@ -2762,7 +2762,7 @@ main#main-content {
   background: #fff;
   border: 1px solid #e4e4e7;
   cursor: pointer;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   text-align: left;
 }
 
@@ -2786,7 +2786,7 @@ main#main-content {
   border: 1px solid #f3d5d6;
   cursor: pointer;
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .error-unit-item:hover,
@@ -2803,7 +2803,7 @@ main#main-content {
   background: #fff;
   border: 1px solid #f3d5d6;
   cursor: pointer;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-units {
@@ -2820,7 +2820,7 @@ main#main-content {
 .package-units strong {
   margin-right: 4px;
   color: #3f3f46;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-units span {
@@ -2829,7 +2829,7 @@ main#main-content {
   background: #fff;
   border: 1px solid #f3d5d6;
   font-family: 'Consolas', monospace;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-findings {
@@ -2887,7 +2887,7 @@ main#main-content {
 
 .package-finding-group > summary small {
   color: #71717a;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 400;
 }
 
@@ -2900,7 +2900,7 @@ main#main-content {
   color: #991b1b;
   background: #fff1f1;
   border: 1px solid #f6cfd0;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-finding-list {
@@ -2914,7 +2914,7 @@ main#main-content {
   color: var(--ui-muted);
   background: var(--ui-surface);
   border: var(--ui-border-default);
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   text-align: center;
 }
 
@@ -2927,7 +2927,7 @@ main#main-content {
   color: #71717a;
   background: #fafafa;
   border: 1px solid #e4e4e7;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-findings-controls .btn {
@@ -2969,7 +2969,7 @@ main#main-content {
   overflow: hidden;
   color: #3f3f46;
   font-family: 'Consolas', 'Monaco', monospace;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2977,7 +2977,7 @@ main#main-content {
 .package-finding-copy p {
   margin: 3px 0 0;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   line-height: 1.4;
 }
 
@@ -2999,7 +2999,7 @@ main#main-content {
   display: inline-block;
   color: #9f3f45;
   cursor: pointer;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   list-style: none;
 }
 
@@ -3021,7 +3021,7 @@ main#main-content {
   gap: 8px;
   margin-top: 6px;
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
 }
 
 .package-expected span {
@@ -3050,7 +3050,7 @@ main#main-content {
 
 .package-valid-state span {
   color: #4d7c5b;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 /* Virtual scroll content optimization */
@@ -3304,7 +3304,7 @@ main#main-content {
   display: inline-block;
   padding: 4px 8px; /* Reduced from 6px 12px */
   margin: 0 4px 6px 0; /* Reduced from 0 8px 8px 0 */
-  font-size: 11px; /* Reduced from 12px */
+  font-size: var(--ui-type-caption); /* Reduced from 12px */
   font-family: 'Consolas', 'Monaco', monospace;
   font-weight: 600;
   border: 1px solid;
@@ -3484,7 +3484,7 @@ main#main-content {
   color: #c62828;
   padding: 3px 6px; /* Reduced from 4px 8px */
   border-radius: 10px; /* Reduced from 12px */
-  font-size: 11px; /* Reduced from 12px */
+  font-size: var(--ui-type-caption); /* Reduced from 12px */
   font-weight: 600;
   line-height: 1; /* Ensure proper line height */
 }
@@ -3648,7 +3648,7 @@ main#main-content {
   color: #666;
   padding: 2px 6px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   margin-left: 8px;
 }
 
@@ -3822,7 +3822,7 @@ main#main-content {
   padding: 2px 8px;
   background: #e53e3e;
   color: white;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   font-weight: 600;
   border-radius: 4px;
   margin-right: 8px;
@@ -4587,7 +4587,7 @@ main#main-content {
   background: #fff;
   border: 1px solid #e4e4e7;
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
   font-weight: 600;
 }
 
@@ -4626,7 +4626,7 @@ main#main-content {
   padding: 9px 18px;
   color: #71717a;
   border-bottom: 1px solid #e4e4e7;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .raw-data-content {
@@ -4723,7 +4723,7 @@ main#main-content {
 .layout-test-controls label span,
 .layout-test-summary span {
   color: #71717a;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -4731,7 +4731,7 @@ main#main-content {
 
 .layout-test-controls label small {
   color: #71717a;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   line-height: 1.4;
 }
 
@@ -4756,7 +4756,7 @@ main#main-content {
   max-height: 110px;
   resize: vertical;
   font-family: 'Consolas', monospace;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
 }
 
 .layout-test-customer-picker {
@@ -4772,7 +4772,7 @@ main#main-content {
   flex: none;
   min-height: 28px;
   padding: 4px 8px;
-  font-size: 11px;
+  font-size: var(--ui-type-control);
 }
 
 .layout-test-controls input:focus,
@@ -4782,7 +4782,7 @@ main#main-content {
 
 .layout-test-controls input[type="file"] {
   padding: 7px 8px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .layout-test-subject-field {
@@ -4794,7 +4794,7 @@ main#main-content {
   min-height: var(--ui-control-min-height);
   height: var(--ui-control-min-height);
   padding: 4px 10px;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
   line-height: var(--ui-control-line-height);
 }
 
@@ -4829,7 +4829,7 @@ main#main-content {
   color: #52525b;
   background: #fafafa;
   border-bottom: 1px solid #e4e4e7;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -4881,7 +4881,7 @@ main#main-content {
 .layout-test-fallback {
   grid-column: 1 / -1;
   color: #71717a;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
 }
 
 .layout-test-fallback summary {
@@ -4909,7 +4909,7 @@ main#main-content {
   background: #fff;
   border-left: 3px solid #d4d4d8;
   border-bottom: 1px solid #e4e4e7;
-  font-size: 10px;
+  font-size: var(--ui-type-caption);
   line-height: 1.25;
 }
 
@@ -4993,7 +4993,7 @@ main#main-content {
   margin-top: 2px;
   overflow-wrap: anywhere;
   color: #27272a;
-  font-size: 11px;
+  font-size: var(--ui-type-caption);
 }
 
 .layout-test-coverage {
@@ -5066,7 +5066,7 @@ main#main-content {
   background: #fafafa;
   border: 1px solid #e4e4e7;
   font-family: 'Consolas', monospace;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -5089,7 +5089,7 @@ main#main-content {
   color: #52525b;
   background: #fff;
   border: 1px solid #d4d4d8;
-  font-size: 9px;
+  font-size: var(--ui-type-caption);
 }
 
 .layout-test-issues span.invalid {

@@ -42,15 +42,24 @@
     trimspaces: (text) => text.replace(/  +/g, ' ').trim(),
   };
 
-  document.querySelectorAll('.text-correction-case-btn').forEach((button) => {
+  const modes = document.querySelectorAll('.text-correction-case-btn');
+  function showMode(selected) {
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    copyBtn.disabled = downloadBtn.disabled = !output.value;
+  }
+
+  modes.forEach((button) => {
     button.addEventListener('click', () => {
-      if (input.value && converters[button.dataset.case]) output.value = converters[button.dataset.case](input.value);
+      if (!input.value) return input.focus();
+      output.value = converters[button.dataset.case](input.value);
+      showMode(button);
     });
   });
 
   input.addEventListener('input', () => {
     updateStats();
     output.value = input.value;
+    showMode();
   });
 
   input.addEventListener('paste', (event) => {
@@ -87,9 +96,11 @@
   clearBtn.addEventListener('click', () => {
     input.value = '';
     output.value = '';
+    showMode();
     updateStats();
     input.focus();
   });
 
   updateStats();
+  showMode();
 }());

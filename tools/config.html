@@ -31,8 +31,8 @@
   <!-- CSS -->
   <link rel="stylesheet" href="../css/tokens.css?v=6.17.0">
   <link rel="stylesheet" href="../css/theme.css?v=6.16.28">
-  <link rel="stylesheet" href="../css/pages-config.css?v=6.16.19">
-  <link rel="stylesheet" href="../css/controls.css?v=6.17.0">
+  <link rel="stylesheet" href="../css/pages-config.css?v=6.17.5">
+  <link rel="stylesheet" href="../css/controls.css?v=6.17.5">
 
   <title>Config eDM - BETA</title>
   <meta name="theme-color" content="#0f172a" />
@@ -70,8 +70,7 @@
 
       <div class="sidebar-title">
         <div>
-          <span class="panel-eyebrow">Project files</span>
-          <strong>Configuration files</strong>
+          <strong>Project files</strong>
         </div>
         <span id="fileCountBadge" class="file-count-badge">0</span>
       </div>
@@ -128,8 +127,9 @@
 
       <div id="workspaceEmptyState" class="workspace-empty-state">
         <i class="fa-regular fa-file-code" aria-hidden="true"></i>
-        <strong>Select a configuration file</strong>
-        <span>Open a folder, then choose an XML file from the explorer.</span>
+        <strong>Choose an XML file to edit</strong>
+        <span>Open your project folder and select a file from the list.</span>
+        <button type="button" class="workspace-action" data-action-target="openFolderBtn">Open project folder</button>
       </div>
 
       <div class="controls is-disabled" id="configControls">
@@ -378,7 +378,7 @@
 
   <!-- Page Scripts (Load Last) -->
 
-  <script src="../js/pages-config.js?v=6.16.47" defer></script>
+  <script src="../js/pages-config.js?v=6.17.4" defer></script>
 
 </body>
 

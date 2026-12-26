@@ -57,8 +57,8 @@ body {
 .text-correction-lead { margin: 8px 0 20px; color: var(--tc-muted); font-size: 14px; }
 .text-correction-panes { display: flex; flex-direction: column; gap: 14px; }
 .text-correction-pane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 6px; }
-.text-correction-pane-label { color: var(--tc-muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-.text-correction-pane-stats { color: var(--tc-muted); font-size: 11px; }
+.text-correction-pane-label { color: var(--tc-muted); font-size: var(--ui-type-caption); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.text-correction-pane-stats { color: var(--tc-muted); font-size: var(--ui-type-caption); }
 .text-correction-pane-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .text-correction-input-card { background: var(--ui-background, #fff); border: 1px solid var(--tc-line); }
